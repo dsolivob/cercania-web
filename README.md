@@ -15,7 +15,7 @@ qué papeles llevar), redacta un **derecho de petición** si le falta un documen
 2. Acepta la invitación al repositorio que te llega por correo desde GitHub.
 3. Descarga el proyecto (una sola vez):
    ```powershell
-   git clone https://github.com/<usuario>/cercania-web.git
+   git clone https://github.com/dsolivob/cercania-web.git
    cd cercania-web
    ```
 4. Cada vez que vayas a trabajar, trae los cambios nuevos:
