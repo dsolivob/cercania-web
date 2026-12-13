@@ -1,0 +1,11 @@
+# Los errores van a los logs; la persona no ve detalles técnicos.
+[client]
+showErrorDetails = "none"
+
+[browser]
+gatherUsageStats = false
+
+[theme]
+base = "light"
+primaryColor = "#1F5FBF"
+baseFontSize = 18
