@@ -1,5 +1,6 @@
 /* ==========================================================================
    Simulador del chatbot de WhatsApp. Usa, en este orden, el primer motor disponible:
+   0. Dentro de la app de Streamlit del equipo: su bot, por el puente (core/streamlit.js).
    1. Bot del equipo (IA + 43 rutas de los abogados) si config.botEquipoUrl está definido.
    2. Servidor de Python de este proyecto (/api/chat).
    3. Motor local en el navegador (core/bot.js), que nunca falla.
@@ -11,6 +12,7 @@
   const { $, esc, toast } = C;
   const CFG = window.CERCANIA_CONFIG || {};
   const MODOS = {
+    streamlit: { etiqueta: 'bot del equipo · IA', titulo: 'Respuestas del bot del equipo: IA que clasifica y 43 rutas revisadas por abogados' },
     equipo: { etiqueta: 'bot del equipo · IA', titulo: 'Respuestas del bot del equipo: IA que clasifica y 43 rutas revisadas por abogados' },
     servidor: { etiqueta: 'motor del bot', titulo: 'Respuestas del servidor (mismo motor que WhatsApp)' },
     local: { etiqueta: 'demo local', titulo: 'Motor local en el navegador' },
@@ -51,6 +53,13 @@
     }
   }
 
+  /** Bot del equipo dentro de su propia app de Streamlit: mismo proceso, sin red de por medio. */
+  async function pedirAStreamlit(texto) {
+    const r = await C.streamlit.pedir('chat', { sesion, texto });
+    if (!r || r.error) throw new Error(r ? r.error : 'sin respuesta');
+    return r.mensajes;
+  }
+
   async function pedirAlServidor(texto) {
     const r = await fetch('api/chat', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ sesion, texto }) });
     if (!r.ok) throw new Error(r.status);
@@ -71,6 +80,18 @@
     const el = document.createElement('div');
     el.className = `msg msg--${quien}`;
     el.innerHTML = `${formato(texto)}<time>${hora()}${quien === 'yo' ? ' ✓✓' : ''}</time>`;
+    mensajes.append(el);
+    mensajes.scrollTop = mensajes.scrollHeight;
+  }
+
+  /** Un PDF que manda el bot (sus pasos, el resumen para quien atiende): se descarga desde el chat. */
+  function agregarArchivo(m) {
+    const bytes = Uint8Array.from(atob(m.archivo.pdf), (c) => c.charCodeAt(0));
+    const url = URL.createObjectURL(new Blob([bytes], { type: 'application/pdf' }));
+    const el = document.createElement('div');
+    el.className = 'msg msg--bot msg--archivo';
+    el.innerHTML = `<a href="${url}" download="${esc(m.archivo.nombre)}">📄 <strong>${esc(m.archivo.nombre)}</strong></a>`
+      + `<span>${formato(m.texto)}</span><time>${hora()}</time>`;
     mensajes.append(el);
     mensajes.scrollTop = mensajes.scrollHeight;
   }
@@ -102,6 +123,15 @@
   const espera = (ms) => new Promise((r) => setTimeout(r, C.menosMovimiento() ? 0 : ms));
 
   async function pedirRespuesta(texto) {
+    if (modo === 'streamlit') {
+      try {
+        return await pedirAStreamlit(texto);
+      } catch {
+        ponerModo('local');
+        toast('No pudimos hablar con el bot del equipo. Seguimos con el motor de esta página.', 5000);
+        return [{ texto: '_El bot del equipo no respondió. Empecemos de nuevo con el motor de esta página._', opciones: [] }, ...(await pedirRespuesta('hola'))];
+      }
+    }
     if (modo === 'equipo') {
       try {
         return await pedirAlEquipo(texto);
@@ -133,7 +163,8 @@
       escribiendo(true);
       await espera(Math.min(1400, 380 + m.texto.length * 4));
       escribiendo(false);
-      agregar(m.texto, 'bot');
+      if (m.archivo) agregarArchivo(m);
+      else agregar(m.texto, 'bot');
       if (m.opciones?.length) mostrarOpciones(m.opciones);
     }
     ocupado = false;
@@ -143,7 +174,8 @@
     if (iniciado) return;
     iniciado = true;
     // En el visor de Claude no se puede llamar a otros servidores: ahí siempre es el motor local.
-    if (CFG.botEquipoUrl && !C.alojado) ponerModo('equipo');
+    if (C.streamlit?.activo) ponerModo('streamlit');
+    else if (CFG.botEquipoUrl && !C.alojado) ponerModo('equipo');
     else ponerModo((await C.hayServidor()) ? 'servidor' : 'local');
     enviar('hola', '');
   }

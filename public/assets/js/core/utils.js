@@ -89,7 +89,10 @@
 
   /* ---------------- Publicada como artifact de Claude (iframe aislado) ---------------------------------
      Ahí no hay descargas directas, impresión ni micrófono nativo: se usan las capacidades del visor. */
-  const alojado = (() => { try { return window.self !== window.top; } catch { return true; } })();
+  // Dentro de Streamlit (repositorio del bot del equipo) la página va en un iframe del mismo servidor:
+  // ahí sí se puede descargar, imprimir y usar el micrófono, así que no cuenta como «alojada».
+  const enStreamlit = new URLSearchParams(location.search).has('streamlitUrl');
+  const alojado = !enStreamlit && (() => { try { return window.self !== window.top; } catch { return true; } })();
   if (alojado) document.documentElement.classList.add('alojado');
   const capacidades = {};
   function capacidad(nombre) {
@@ -159,7 +162,7 @@
   let servidor = null;
   async function hayServidor() {
     if (servidor !== null) return servidor;
-    if (location.protocol === 'file:' || alojado) return (servidor = false);
+    if (location.protocol === 'file:' || alojado || enStreamlit) return (servidor = false);
     try {
       const r = await fetch('api/salud', { cache: 'no-store' });
       servidor = r.ok ? await r.json() : false;
@@ -170,6 +173,6 @@
   Object.assign(C, {
     $, $$, esc, raw, html, icono, transicion, toast, copiar, descargar,
     fechas: { iso, deIso, hoy, esHabil, sumarHabiles, habilesEntre, fechaLarga, fechaCorta, resumenPlazo },
-    numero, hayServidor, alojado, capacidad,
+    numero, hayServidor, alojado, enStreamlit, capacidad,
   });
 })(window);

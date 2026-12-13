@@ -99,7 +99,11 @@
       const accion = e.target.closest('[data-accion]')?.dataset.accion;
       if (accion === 'accesibilidad') abrir('dlg-accesibilidad');
       if (accion === 'privacidad') abrir('dlg-privacidad');
-      if (accion === 'portal') abrir('dlg-portal');
+      // En la app de Streamlit del equipo existe el panel real: se abre en otra pestaña.
+      if (accion === 'portal') {
+        if (C.enStreamlit) window.open('/panel_entidades', '_blank', 'noopener');
+        else abrir('dlg-portal');
+      }
     });
   }
 
