@@ -1,0 +1,38 @@
+[
+  {
+    "original": "«Se radicó su petición con el número 482».",
+    "sencillo": "«Recibieron tu solicitud. Tu número es el 482. Todavía no te han dado una respuesta».",
+    "boton": "Guardar el recibo",
+    "destino": "27"
+  },
+  {
+    "original": "«Se dio traslado por competencia».",
+    "sencillo": "«Enviaron tu solicitud a otra oficina. Vamos a mirar a cuál y si ya la recibió».",
+    "boton": "Ver quién responde",
+    "destino": "34"
+  },
+  {
+    "original": "«Se requiere aportar constancia de pago».",
+    "sencillo": "«Te piden el recibo del pago. Si lo tienes, puedes tomarle una foto. Revisemos hasta cuándo puedes enviarlo».",
+    "boton": "Completar la solicitud",
+    "destino": "36"
+  },
+  {
+    "original": "«Se accede parcialmente a lo solicitado».",
+    "sencillo": "«Aceptaron una parte. Miremos qué te dieron y qué falta por resolver».",
+    "boton": "Revisar cada pedido",
+    "destino": "37"
+  },
+  {
+    "original": "«Se niega la solicitud de ajuste».",
+    "sencillo": "«No aceptaron cambiar el cobro. Leamos por qué y revisemos hoy si puedes pedir que lo revisen».",
+    "boton": "Revisar la decisión",
+    "destino": "38"
+  },
+  {
+    "original": "«El ajuste se reflejará en la próxima factura».",
+    "sencillo": "«Dicen que van a corregir el cobro en la próxima factura. Cuando llegue, vamos a mirar si sí lo hicieron».",
+    "boton": "Comprobar el cambio",
+    "destino": "39"
+  }
+]

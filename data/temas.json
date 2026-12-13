@@ -1,0 +1,135 @@
+[
+  {
+    "id": "salarios",
+    "ejemplo": "No me pagaron en el trabajo",
+    "flujo": "14",
+    "opcion": "14-1",
+    "aprobada": false
+  },
+  {
+    "id": "despido",
+    "ejemplo": "Me despidieron",
+    "flujo": "14",
+    "opcion": "14-1",
+    "aprobada": false
+  },
+  {
+    "id": "acoso_laboral",
+    "ejemplo": "Acoso en el trabajo",
+    "flujo": "14",
+    "opcion": "14-1",
+    "aprobada": false
+  },
+  {
+    "id": "pension",
+    "ejemplo": "Mi pensión",
+    "flujo": "14",
+    "opcion": "14-1",
+    "aprobada": false
+  },
+  {
+    "id": "salud_eps",
+    "ejemplo": "Mi EPS o una cita médica",
+    "flujo": "14",
+    "opcion": "14-2",
+    "aprobada": false
+  },
+  {
+    "id": "derecho_fundamental",
+    "ejemplo": "Vulneraron mis derechos",
+    "flujo": "14",
+    "opcion": "14-2",
+    "aprobada": false
+  },
+  {
+    "id": "servicios_publicos",
+    "ejemplo": "Agua, luz, gas o internet",
+    "flujo": "14",
+    "opcion": "14-2",
+    "aprobada": false
+  },
+  {
+    "id": "garantia",
+    "ejemplo": "Garantía de una compra",
+    "flujo": "14",
+    "opcion": "14-3",
+    "aprobada": false
+  },
+  {
+    "id": "servicio_contratado",
+    "ejemplo": "Pagué y no cumplieron",
+    "flujo": "14",
+    "opcion": "14-3",
+    "aprobada": false
+  },
+  {
+    "id": "banco_o_seguro",
+    "ejemplo": "Banco o seguro",
+    "flujo": "14",
+    "opcion": "14-3",
+    "aprobada": false
+  },
+  {
+    "id": "centrales_de_riesgo",
+    "ejemplo": "Reporte de una deuda",
+    "flujo": "14",
+    "opcion": "14-3",
+    "aprobada": false
+  },
+  {
+    "id": "visitas",
+    "ejemplo": "No me dejan ver a mis hijos",
+    "flujo": "14",
+    "opcion": "14-4",
+    "aprobada": false
+  },
+  {
+    "id": "custodia",
+    "ejemplo": "Quién cuida a mis hijos",
+    "flujo": "14",
+    "opcion": "14-4",
+    "aprobada": false
+  },
+  {
+    "id": "divorcio",
+    "ejemplo": "Quiero divorciarme",
+    "flujo": "14",
+    "opcion": "14-4",
+    "aprobada": false
+  },
+  {
+    "id": "herencia",
+    "ejemplo": "Herencia",
+    "flujo": "14",
+    "opcion": "14-4",
+    "aprobada": false
+  },
+  {
+    "id": "estafa",
+    "ejemplo": "Me engañaron",
+    "flujo": "14",
+    "opcion": "14-4",
+    "aprobada": false
+  },
+  {
+    "id": "hurto",
+    "ejemplo": "Me robaron",
+    "flujo": "14",
+    "opcion": "14-4",
+    "aprobada": false
+  },
+  {
+    "id": "comparendo_en_via",
+    "ejemplo": "Multa de tránsito",
+    "flujo": "14",
+    "opcion": "14-4",
+    "aprobada": false
+  },
+  {
+    "id": "fotomulta",
+    "ejemplo": "Fotomulta",
+    "flujo": "14",
+    "opcion": "14-4",
+    "aprobada": false
+  }
+]

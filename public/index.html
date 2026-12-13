@@ -1,0 +1,551 @@
+<!doctype html>
+<html lang="es-CO">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f4ecdf">
+  <meta name="referrer" content="no-referrer">
+  <meta name="description" content="cercanIA: orientación legal gratuita en lenguaje claro. Cuenta tu problema, pide documentos con un derecho de petición y sigue tu caso. También por WhatsApp.">
+  <title>cercanIA · Tu derecho, más cerca</title>
+  <meta name="claude:search" content="Sitio web de cercanIA, una plataforma de orientación legal gratuita en lenguaje claro para Colombia. La persona cuenta su problema, recibe una ruta, redacta un derecho de petición, entiende una carta, sigue su caso en Mi Pasaporte y prueba un simulador de chatbot de WhatsApp; incluye un observatorio con mapa por departamento. Diseño verde y crema con botones de efecto liquid glass y animaciones.">
+
+  <link rel="icon" href="assets/img/marca.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@400;600;700;800&display=swap">
+
+  <link rel="stylesheet" href="assets/css/tokens.css">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/glass.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <link rel="stylesheet" href="assets/css/sections.css">
+  <link rel="stylesheet" href="assets/css/animations.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Saltar al contenido</a>
+  <div class="progreso-lectura" aria-hidden="true"></div>
+
+  <!-- ===================== SVG: filtro liquid glass + iconos ===================== -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <defs>
+      <filter id="lg-refraccion" x="-20%" y="-20%" width="140%" height="140%" color-interpolation-filters="sRGB">
+        <feTurbulence type="fractalNoise" baseFrequency="0.008 0.012" numOctaves="2" seed="7" result="ruido"/>
+        <feGaussianBlur in="ruido" stdDeviation="2" result="ruidoSuave"/>
+        <feDisplacementMap in="SourceGraphic" in2="ruidoSuave" scale="38" xChannelSelector="R" yChannelSelector="G"/>
+      </filter>
+      <clipPath id="clip-blob" clipPathUnits="objectBoundingBox">
+        <path d="M.08,.2 C.15,.04 .38,.0 .58,.03 C.8,.06 .97,.16 .98,.4 C1,.62 .93,.86 .72,.95 C.52,1.03 .26,.98 .12,.86 C-.02,.74 .0,.38 .08,.2Z"/>
+      </clipPath>
+    </defs>
+    <symbol id="i-hablar" viewBox="0 0 24 24"><rect x="9" y="2.5" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3.5M8.5 21.5h7"/></symbol>
+    <symbol id="i-escribir" viewBox="0 0 24 24"><path d="M15.5 4.5l4 4L8 20l-4.5 1 1-4.5z"/><path d="M13.5 6.5l4 4"/></symbol>
+    <symbol id="i-formulario" viewBox="0 0 24 24"><path d="M6 2.5h8.5L19 7v14.5H6z"/><path d="M14 2.5V7h5M9 11.5h7M9 15h7M9 18.5h4"/></symbol>
+    <symbol id="i-lugar" viewBox="0 0 24 24"><path d="M12 21.5s-7-6.3-7-12a7 7 0 0 1 14 0c0 5.7-7 12-7 12z"/><circle cx="12" cy="9.5" r="2.6"/></symbol>
+    <symbol id="i-documento" viewBox="0 0 24 24"><path d="M6 2.5h8.5L19 7v14.5H6z"/><path d="M14 2.5V7h5M9 12h7M9 15.5h7"/></symbol>
+    <symbol id="i-personas" viewBox="0 0 24 24"><circle cx="8" cy="7" r="3.2"/><circle cx="16.5" cy="7" r="3.2"/><path d="M2.5 20c0-3.6 2.5-6.2 5.5-6.2s5.5 2.6 5.5 6.2M11 14.6c1.3-.6 2.6-.8 3.6-.8 3.3 0 6.9 2.6 6.9 6.2"/></symbol>
+    <symbol id="i-whatsapp" viewBox="0 0 24 24"><path d="M3.5 20.5l1.3-4.2A8.5 8.5 0 1 1 8 19.4z"/><path d="M9 8.5c0 3.2 2.8 6.3 6.2 6.6l1.3-1.5-2-1-1 .8c-1.1-.4-2.1-1.4-2.6-2.5l.8-1-1-2.1z"/></symbol>
+    <symbol id="i-flecha" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-volver" viewBox="0 0 24 24"><path d="M20 12H5M11 6l-6 6 6 6"/></symbol>
+    <symbol id="i-altavoz" viewBox="0 0 24 24"><path d="M4 9.5h3.5L12.5 5v14l-5-4.5H4z"/><path d="M16 9a4.5 4.5 0 0 1 0 6M18.6 6.4a8.2 8.2 0 0 1 0 11.2"/></symbol>
+    <symbol id="i-pausa" viewBox="0 0 24 24"><path d="M8.5 5v14M15.5 5v14"/></symbol>
+    <symbol id="i-accesible" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="6.8" r="1.4" fill="currentColor" stroke="none"/><path d="M6.8 9.3q5.2 1.8 10.4 0M12 10.8v2.6m-2.8 4.8 2.8-4.8 2.8 4.8"/></symbol>
+    <symbol id="i-telefono" viewBox="0 0 24 24"><path d="M5 3.5h3.5l1.6 4.3-2.2 1.4a11 11 0 0 0 6.9 6.9l1.4-2.2 4.3 1.6V19a1.6 1.6 0 0 1-1.7 1.6A16.6 16.6 0 0 1 3.4 5.2 1.6 1.6 0 0 1 5 3.5z"/></symbol>
+    <symbol id="i-escudo" viewBox="0 0 24 24"><path d="M12 2.5l7.5 3v6c0 4.6-3.2 8.4-7.5 10-4.3-1.6-7.5-5.4-7.5-10v-6z"/><path d="M8.8 12l2.3 2.3 4.3-4.6"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M4.5 12.5l4.5 4.5 10.5-10.5"/></symbol>
+    <symbol id="i-cerrar" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+    <symbol id="i-reloj" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M12 6.5V12l3.5 2.2"/></symbol>
+    <symbol id="i-carta" viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M3 6.5l9 6.5 9-6.5"/></symbol>
+    <symbol id="i-buscar" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5l5 5"/></symbol>
+    <symbol id="i-copiar" viewBox="0 0 24 24"><rect x="8" y="8" width="12.5" height="12.5" rx="2.5"/><path d="M16 8V5.5A2 2 0 0 0 14 3.5H5.5a2 2 0 0 0-2 2V14a2 2 0 0 0 2 2H8"/></symbol>
+    <symbol id="i-descargar" viewBox="0 0 24 24"><path d="M12 3.5v12M7 10.5l5 5 5-5M4 20.5h16"/></symbol>
+    <symbol id="i-imprimir" viewBox="0 0 24 24"><path d="M6.5 9V3.5h11V9M6.5 17.5h-3v-8h17v8h-3"/><rect x="6.5" y="14" width="11" height="6.5"/></symbol>
+    <symbol id="i-enviar" viewBox="0 0 24 24"><path d="M21 3L10 14M21 3l-6.5 18-4.5-7-7-4.5z"/></symbol>
+    <symbol id="i-alerta" viewBox="0 0 24 24"><path d="M12 3l10 17.5H2z"/><path d="M12 10v4.5M12 17.5v.2"/></symbol>
+    <symbol id="i-candado" viewBox="0 0 24 24"><rect x="4.5" y="10.5" width="15" height="10.5" rx="2.5"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></symbol>
+    <symbol id="i-edificio" viewBox="0 0 24 24"><path d="M3 21h18M5 21V10M19 21V10M9 21v-7M15 21v-7M2.5 10L12 3.5l9.5 6.5z"/></symbol>
+    <symbol id="i-mapa" viewBox="0 0 24 24"><path d="M3 6.5l6-3 6 3 6-3v14l-6 3-6-3-6 3z"/><path d="M9 3.5v14M15 6.5v14"/></symbol>
+    <symbol id="i-chispa" viewBox="0 0 24 24"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M5.6 5.6l2.8 2.8M15.6 15.6l2.8 2.8M5.6 18.4l2.8-2.8M15.6 8.4l2.8-2.8"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.5v15l12.5-7.5z" fill="currentColor"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  </svg>
+
+  <!-- ===================== HEADER ===================== -->
+  <header class="cabecera" data-cabecera>
+    <div class="cabecera__barra liquid">
+      <a href="#inicio" class="marca" aria-label="cercanIA, ir al inicio">
+        <img src="assets/img/marca.png" alt="" width="380" height="380">
+      </a>
+      <nav class="nav" aria-label="Principal" data-nav>
+        <a href="#como">¿Cómo funciona?</a>
+        <a href="#asistente">Orientación</a>
+        <a href="#pasaporte">Mi Pasaporte</a>
+        <a href="#whatsapp">WhatsApp</a>
+        <a href="#observatorio">Observatorio</a>
+      </nav>
+      <div class="cabecera__herramientas">
+        <button class="btn-glass liquid liquid--calido" type="button" data-accion="escuchar" aria-pressed="false">
+          <svg class="icon" aria-hidden="true"><use href="#i-altavoz"/></svg><span class="txt-escuchar">Escuchar</span>
+        </button>
+        <button class="btn-glass btn-glass--icono liquid" type="button" data-accion="accesibilidad" aria-label="A tu manera: ajustes de accesibilidad" data-tooltip="A tu manera">
+          <svg class="icon" aria-hidden="true"><use href="#i-accesible"/></svg>
+        </button>
+        <a class="btn btn--primario btn--compacto ocultar-movil" href="#asistente" data-magnetico>Empezar</a>
+        <button class="btn-glass btn-glass--icono liquid solo-movil" type="button" data-accion="menu" aria-label="Abrir menú" aria-expanded="false">
+          <svg class="icon" aria-hidden="true"><use href="#i-menu"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ===================== HERO ===================== -->
+    <section class="hero" id="inicio" aria-labelledby="hero-titulo">
+      <div class="hero__fondo" aria-hidden="true">
+        <span class="blob blob--1"></span>
+        <span class="blob blob--2"></span>
+        <span class="blob blob--3"></span>
+      </div>
+      <div class="contenedor hero__grid">
+        <div class="hero__copia">
+          <p class="hero__chip liquid" data-reveal>
+            <span class="punto-vivo" aria-hidden="true"></span> Gratis · Lenguaje claro · Toda Colombia
+          </p>
+          <h1 id="hero-titulo" class="hero__titulo" data-split>
+            Tu derecho, <span class="subrayado">más cerca.<svg viewBox="0 0 300 24" preserveAspectRatio="none" aria-hidden="true"><path d="M4 16 C 70 4, 160 4, 296 12"/></svg></span>
+          </h1>
+          <p class="hero__texto" data-reveal style="--d:.35s">
+            Cuéntanos tu problema con tus palabras. Te explicamos qué hacer, adónde ir y qué papeles llevar. Si te falta un documento, te ayudamos a pedirlo.
+          </p>
+
+          <div class="hero__acciones" data-reveal style="--d:.5s">
+            <a class="btn btn--primario btn--grande" href="#asistente" data-ir="relato" data-magnetico>
+              <svg class="icon" aria-hidden="true"><use href="#i-personas"/></svg> Necesito ayuda
+            </a>
+            <a class="btn btn--contorno btn--grande" href="#pasaporte" data-magnetico>
+              <svg class="icon" aria-hidden="true"><use href="#i-buscar"/></svg> Ver mi caso
+            </a>
+          </div>
+
+          <div class="hero__canales" data-reveal style="--d:.65s" role="group" aria-label="¿Cómo prefieres contarnos?">
+            <span class="hero__canales-label">Cuéntanos a tu manera:</span>
+            <button class="btn-glass liquid" type="button" data-ir="relato" data-modo="hablar"><svg class="icon" aria-hidden="true"><use href="#i-hablar"/></svg>Hablar</button>
+            <button class="btn-glass liquid" type="button" data-ir="relato" data-modo="escribir"><svg class="icon" aria-hidden="true"><use href="#i-escribir"/></svg>Escribir</button>
+            <button class="btn-glass liquid" type="button" data-ir="relato" data-modo="formulario"><svg class="icon" aria-hidden="true"><use href="#i-formulario"/></svg>Formulario</button>
+          </div>
+        </div>
+
+        <div class="hero__visual" aria-hidden="true">
+          <div class="hero__marco" data-parallax="0.06">
+            <img src="assets/img/barrio.webp" alt="" width="1200" height="900" fetchpriority="high">
+          </div>
+          <svg class="brazo brazo--1" viewBox="0 0 420 160" data-parallax="-0.1">
+            <path class="brazo__trazo" d="M10 120 C 90 150, 150 40, 250 70 S 360 80, 372 60"/>
+            <g transform="translate(372 60)">
+              <g class="brazo__mano">
+                <circle r="16"/>
+                <path d="M6 -10 l20 -20 M12 -3 l28 -10 M13 6 l27 4 M6 12 l16 18 M-6 -12 l-4 -24"/>
+              </g>
+            </g>
+          </svg>
+          <svg class="chispas" viewBox="0 0 80 80"><path d="M14 50 L4 58 M22 34 L8 30 M34 22 L30 8"/></svg>
+
+          <div class="flotante flotante--chat liquid" data-parallax="0.14">
+            <span class="flotante__avatar"><svg class="icon" aria-hidden="true"><use href="#i-hablar"/></svg></span>
+            <div>
+              <strong>Te escuchamos</strong>
+              <span class="ondas"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+            </div>
+          </div>
+          <div class="flotante flotante--pqr liquid" data-parallax="0.2">
+            <svg class="icon" aria-hidden="true"><use href="#i-reloj"/></svg>
+            <div><strong>Petición enviada</strong><small>Faltan 7 días hábiles</small></div>
+          </div>
+          <div class="flotante flotante--ok liquid" data-parallax="0.1">
+            <svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><strong>Ruta: ICBF</strong>
+          </div>
+        </div>
+      </div>
+
+      <a href="#como" class="hero__scroll" aria-label="Bajar a ¿Cómo funciona?"><span></span></a>
+    </section>
+
+    <!-- ===================== MARQUEE ===================== -->
+    <div class="cinta" aria-hidden="true">
+      <div class="cinta__pista">
+        <span>Te escuchamos.</span><i>✦</i><span>Te orientamos.</span><i>✦</i><span>Estamos cerca.</span><i>✦</i>
+        <span>Cercanía</span><i>✦</i><span>Claridad</span><i>✦</i><span>Confianza</span><i>✦</i><span>Dignidad</span><i>✦</i>
+        <span>Te escuchamos.</span><i>✦</i><span>Te orientamos.</span><i>✦</i><span>Estamos cerca.</span><i>✦</i>
+        <span>Cercanía</span><i>✦</i><span>Claridad</span><i>✦</i><span>Confianza</span><i>✦</i><span>Dignidad</span><i>✦</i>
+      </div>
+    </div>
+
+    <!-- ===================== CÓMO FUNCIONA ===================== -->
+    <section class="seccion" id="como" aria-labelledby="como-titulo">
+      <div class="contenedor">
+        <div class="encabezado-seccion centrado" data-reveal>
+          <span class="eyebrow">Cómo funciona</span>
+          <h2 class="titulo-seccion" id="como-titulo">Del problema al <em class="acento">siguiente paso</em></h2>
+          <p class="lead">Una pregunta a la vez. Sin palabras raras. Tú decides qué compartir.</p>
+        </div>
+
+        <ol class="pasos" data-stagger>
+          <li class="paso tarjeta-brillo" data-reveal>
+            <span class="paso__num">01</span>
+            <svg class="icon paso__icono" aria-hidden="true"><use href="#i-escudo"/></svg>
+            <h3>Entras y das permiso</h3>
+            <p>Por la web o por WhatsApp. Te explicamos en simple cómo cuidamos tus datos.</p>
+          </li>
+          <li class="paso tarjeta-brillo" data-reveal>
+            <span class="paso__num">02</span>
+            <svg class="icon paso__icono" aria-hidden="true"><use href="#i-hablar"/></svg>
+            <h3>Cuentas qué pasó</h3>
+            <p>Hablando, escribiendo o con un formulario. Puedes subir fotos de tus papeles.</p>
+          </li>
+          <li class="paso tarjeta-brillo" data-reveal>
+            <span class="paso__num">03</span>
+            <svg class="icon paso__icono" aria-hidden="true"><use href="#i-check"/></svg>
+            <h3>Confirmamos lo que entendimos</h3>
+            <p>«Esto fue lo que dijiste». Si algo no es así, lo corriges.</p>
+          </li>
+          <li class="paso tarjeta-brillo" data-reveal>
+            <span class="paso__num">04</span>
+            <svg class="icon paso__icono" aria-hidden="true"><use href="#i-lugar"/></svg>
+            <h3>Recibes tu ruta</h3>
+            <p>Qué hacer, adónde ir, qué papeles llevar y en qué orden. También en audio.</p>
+          </li>
+          <li class="paso tarjeta-brillo" data-reveal>
+            <span class="paso__num">05</span>
+            <svg class="icon paso__icono" aria-hidden="true"><use href="#i-documento"/></svg>
+            <h3>Pides lo que te falta</h3>
+            <p>Si no tienes un documento, redactamos tu derecho de petición listo para presentar.</p>
+          </li>
+          <li class="paso tarjeta-brillo" data-reveal>
+            <span class="paso__num">06</span>
+            <svg class="icon paso__icono" aria-hidden="true"><use href="#i-reloj"/></svg>
+            <h3>Sigues tu caso</h3>
+            <p>En «Mi Pasaporte» ves los plazos. Si no te responden, te ayudamos a reclamar.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ===================== ASISTENTE ===================== -->
+    <section class="seccion seccion--asistente" id="asistente" aria-labelledby="asistente-titulo">
+      <div class="contenedor">
+        <div class="encabezado-seccion" data-reveal>
+          <span class="eyebrow">Orientación</span>
+          <h2 class="titulo-seccion" id="asistente-titulo">¿En qué te podemos ayudar?</h2>
+        </div>
+
+        <div class="app" data-reveal>
+          <div class="app__tabs">
+            <div class="segmentado" role="tablist" aria-label="Elige qué quieres hacer" data-segmentado>
+              <span class="segmentado__indicador liquid" aria-hidden="true"></span>
+              <button role="tab" id="tab-relato" aria-controls="panel-relato" aria-selected="true" data-tab="relato">
+                <svg class="icon" aria-hidden="true"><use href="#i-hablar"/></svg>Contar mi problema
+              </button>
+              <button role="tab" id="tab-pqr" aria-controls="panel-pqr" aria-selected="false" tabindex="-1" data-tab="pqr">
+                <svg class="icon" aria-hidden="true"><use href="#i-documento"/></svg>Pedir un documento
+              </button>
+              <button role="tab" id="tab-carta" aria-controls="panel-carta" aria-selected="false" tabindex="-1" data-tab="carta">
+                <svg class="icon" aria-hidden="true"><use href="#i-carta"/></svg>Entender una carta
+              </button>
+            </div>
+          </div>
+
+          <!-- Panel: relato -->
+          <div class="app__panel" role="tabpanel" id="panel-relato" aria-labelledby="tab-relato" data-panel="relato">
+            <div class="app__vista" data-vista-relato aria-live="polite"></div>
+          </div>
+
+          <!-- Panel: PQR -->
+          <div class="app__panel" role="tabpanel" id="panel-pqr" aria-labelledby="tab-pqr" data-panel="pqr" hidden>
+            <div class="app__vista" data-vista-pqr aria-live="polite"></div>
+          </div>
+
+          <!-- Panel: carta -->
+          <div class="app__panel" role="tabpanel" id="panel-carta" aria-labelledby="tab-carta" data-panel="carta" hidden>
+            <div class="app__vista" data-vista-carta aria-live="polite"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== MI PASAPORTE ===================== -->
+    <section class="seccion seccion--pasaporte" id="pasaporte" aria-labelledby="pasaporte-titulo">
+      <div class="contenedor pasaporte">
+        <div class="pasaporte__intro" data-reveal>
+          <span class="eyebrow">Mi Pasaporte</span>
+          <h2 class="titulo-seccion" id="pasaporte-titulo">Tu caso, siempre a la mano</h2>
+          <p class="lead">Mira en qué va tu solicitud, cuántos días le quedan a la entidad y qué hacer si no te responden.</p>
+
+          <form class="formulario-acceso tarjeta" data-form-pasaporte novalidate>
+            <div class="campo">
+              <label for="pp-radicado">Número de tu caso</label>
+              <input id="pp-radicado" name="radicado" autocomplete="off" placeholder="CER-2026-0000" required pattern="CER-\d{4}-\d{4}" inputmode="text">
+              <p class="campo__error" data-error-for="pp-radicado" role="alert"></p>
+            </div>
+            <div class="campo">
+              <label for="pp-codigo">Código de acceso <span class="campo__ayuda">(4 números)</span></label>
+              <input id="pp-codigo" name="codigo" autocomplete="off" inputmode="numeric" maxlength="4" placeholder="••••" required pattern="\d{4}">
+              <p class="campo__error" data-error-for="pp-codigo" role="alert"></p>
+            </div>
+            <button class="btn btn--primario btn--bloque" type="submit">
+              <svg class="icon" aria-hidden="true"><use href="#i-candado"/></svg> Ver mi caso
+            </button>
+            <details class="demo-datos">
+              <summary>Casos de prueba (datos ficticios)</summary>
+              <ul data-lista-demo></ul>
+            </details>
+          </form>
+        </div>
+
+        <div class="pasaporte__vista" data-vista-pasaporte aria-live="polite">
+          <div class="pasaporte__vacio tarjeta">
+            <div class="pasaporte__ilustracion" aria-hidden="true">
+              <span></span><span></span><span></span>
+            </div>
+            <h3>Aquí verás tu caso</h3>
+            <p>Escribe tu número y tu código. Por seguridad, solo tú puedes verlo.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== WHATSAPP ===================== -->
+    <section class="seccion seccion--whatsapp" id="whatsapp" aria-labelledby="wa-titulo">
+      <div class="wa__fondo" aria-hidden="true"><span></span><span></span></div>
+      <div class="contenedor wa">
+        <div class="wa__copia" data-reveal>
+          <span class="eyebrow eyebrow--claro">Chatbot de WhatsApp</span>
+          <h2 class="titulo-seccion" id="wa-titulo">Escríbenos por WhatsApp, como le escribes a alguien de confianza</h2>
+          <p class="lead">El mismo acompañamiento, en la app que ya usas. Pruébalo aquí: este chat usa el mismo motor del bot.</p>
+
+          <ul class="wa__funciones" data-stagger>
+            <li data-reveal><span class="wa__num">1</span><div><strong>Contar mi problema</strong><small>Te orientamos y te decimos adónde ir.</small></div></li>
+            <li data-reveal><span class="wa__num">2</span><div><strong>Pedir documentos (PQR)</strong><small>Redactamos tu derecho de petición.</small></div></li>
+            <li data-reveal><span class="wa__num">3</span><div><strong>Consultar mi caso</strong><small>Estado y días que le quedan a la entidad.</small></div></li>
+            <li data-reveal><span class="wa__num">4</span><div><strong>Entender una carta</strong><small>Te la explicamos en palabras simples.</small></div></li>
+          </ul>
+
+          <div class="wa__acciones">
+            <a class="btn-glass liquid liquid--oscuro btn-glass--grande" href="#" data-wa-link target="_blank" rel="noopener">
+              <svg class="icon" aria-hidden="true"><use href="#i-whatsapp"/></svg> Abrir en WhatsApp
+            </a>
+            <p class="wa__nota"><svg class="icon" aria-hidden="true"><use href="#i-escudo"/></svg> Escribe <strong>BORRAR</strong> cuando quieras y olvidamos la conversación.</p>
+          </div>
+        </div>
+
+        <div class="telefono" data-reveal>
+          <div class="telefono__marco">
+            <div class="telefono__isla" aria-hidden="true"></div>
+            <div class="chat">
+              <div class="chat__cabecera">
+                <img src="assets/img/marca.png" alt="" width="40" height="40">
+                <div><strong>cercanIA</strong><small data-chat-estado>en línea</small></div>
+                <span class="chat__modo" data-chat-modo title="Motor usado">demo local</span>
+              </div>
+              <div class="chat__mensajes" data-chat-mensajes role="log" aria-live="polite" aria-label="Conversación con cercanIA"></div>
+              <div class="chat__opciones" data-chat-opciones></div>
+              <form class="chat__entrada" data-chat-form>
+                <label class="sr-only" for="chat-texto">Escribe un mensaje</label>
+                <input id="chat-texto" autocomplete="off" placeholder="Escribe un mensaje" maxlength="500">
+                <button type="submit" aria-label="Enviar mensaje"><svg class="icon" aria-hidden="true"><use href="#i-enviar"/></svg></button>
+              </form>
+            </div>
+          </div>
+          <button class="btn-glass liquid liquid--oscuro telefono__reiniciar" type="button" data-chat-reiniciar>Reiniciar chat</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== OBSERVATORIO ===================== -->
+    <section class="seccion seccion--observatorio" id="observatorio" aria-labelledby="obs-titulo">
+      <div class="contenedor">
+        <div class="encabezado-seccion" data-reveal>
+          <span class="eyebrow">Observatorio de conflictividad</span>
+          <h2 class="titulo-seccion" id="obs-titulo">Dónde la justicia está más lejos</h2>
+          <p class="lead">Cada consulta anónima ayuda a ver dónde faltan puntos de atención. Datos agregados por departamento, 2025.</p>
+        </div>
+
+        <div class="kpis" data-stagger>
+          <div class="kpi tarjeta" data-reveal><strong data-contador="0" data-kpi="demanda">0</strong><span>casos ante la justicia en 2025</span></div>
+          <div class="kpi tarjeta" data-reveal><strong data-contador="0" data-kpi="inventario">0</strong><span>procesos represados en juzgados</span></div>
+          <div class="kpi tarjeta" data-reveal><strong data-contador="0" data-kpi="consultorios">0</strong><span>consultorios jurídicos gratuitos</span></div>
+          <div class="kpi tarjeta" data-reveal><strong data-contador="0" data-kpi="casas">0</strong><span>casas de justicia</span></div>
+        </div>
+
+        <div class="obs" data-reveal>
+          <div class="obs__mapa tarjeta">
+            <div class="obs__controles">
+              <div class="segmentado" role="group" aria-label="Indicador del mapa" data-segmentado data-obs-metrica>
+                <span class="segmentado__indicador liquid" aria-hidden="true"></span>
+                <button type="button" aria-pressed="true" data-metrica="indice_zona_caliente_promedio">Zona caliente</button>
+                <button type="button" aria-pressed="false" data-metrica="demanda_por_100k">Demanda por 100 mil</button>
+                <button type="button" aria-pressed="false" data-metrica="procesos_en_inventario_2025">Represamiento</button>
+              </div>
+            </div>
+            <div class="mapa" data-mapa></div>
+            <div class="mapa__leyenda" data-leyenda></div>
+            <div class="mapa__tooltip liquid" data-tooltip-mapa role="status" hidden></div>
+          </div>
+
+          <aside class="obs__panel">
+            <div class="tarjeta obs__ranking">
+              <h3>Departamentos con más presión</h3>
+              <ol class="ranking" data-ranking></ol>
+            </div>
+            <div class="tarjeta tarjeta--verde sandbox" data-sandbox>
+              <span class="eyebrow eyebrow--claro">Sandbox · ¿Qué pasaría si…?</span>
+              <h3 data-sandbox-titulo>Elige un departamento en el mapa</h3>
+              <label class="sandbox__label" for="sb-casas">Nuevas casas de justicia: <output data-sb-casas-out>3</output></label>
+              <input type="range" id="sb-casas" min="0" max="20" value="3" data-sb-casas>
+              <label class="sandbox__label" for="sb-whatsapp">Personas atendidas por WhatsApp al mes: <output data-sb-wa-out>2.000</output></label>
+              <input type="range" id="sb-whatsapp" min="0" max="20000" step="500" value="2000" data-sb-wa>
+              <dl class="sandbox__resultados">
+                <div><dt>Conflictos que podrían resolverse sin juicio</dt><dd data-sb-masc>—</dd></div>
+                <div><dt>Ahorro estimado frente a litigar</dt><dd data-sb-ahorro>—</dd></div>
+              </dl>
+              <p class="sandbox__nota">Simulación ilustrativa con supuestos fijos (ver documentación). No es una proyección oficial.</p>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== ENTIDADES ===================== -->
+    <section class="seccion seccion--entidades" id="entidades" aria-labelledby="ent-titulo">
+      <div class="contenedor entidades">
+        <div data-reveal>
+          <span class="eyebrow">Para entidades</span>
+          <h2 class="titulo-seccion" id="ent-titulo">Un relato, dos documentos</h2>
+          <p class="lead">El ciudadano recibe un memo en lenguaje claro. La entidad recibe un diagnóstico técnico estandarizado: menos devoluciones por competencia y menos tiempo de análisis.</p>
+          <button class="btn btn--contorno" type="button" data-accion="portal" data-magnetico>
+            <svg class="icon" aria-hidden="true"><use href="#i-edificio"/></svg> Portal de entidades
+          </button>
+        </div>
+        <div class="doble-salida" data-reveal>
+          <article class="doc-card doc-card--ciudadano">
+            <span class="doc-card__tag">Memo ciudadano</span>
+            <h3>Tu hijo tiene derecho a una cuota</h3>
+            <p>Pide una cita gratis en el ICBF. No necesitas abogado. Lleva tu cédula y el registro civil del niño.</p>
+            <ul><li>Qué derecho está en juego</li><li>Adónde ir y qué llevar</li><li>Tus próximos pasos</li></ul>
+          </article>
+          <article class="doc-card doc-card--tecnico">
+            <span class="doc-card__tag">Diagnóstico técnico</span>
+            <h3>Fijación de cuota alimentaria · FAM_ALI_001</h3>
+            <p>Competencia: Defensoría de Familia (ICBF). Conciliación como requisito de procedibilidad. Urgencia ordinaria.</p>
+            <ul><li>Calificación jurídica preliminar</li><li>Competencia territorial</li><li>Términos y trazabilidad</li></ul>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer class="pie">
+    <div class="contenedor pie__grid">
+      <div class="pie__marca">
+        <img src="assets/img/marca.png" alt="cercanIA" width="120" height="120">
+        <p>Te escuchamos. Te orientamos. <span class="acento-claro">Estamos cerca.</span></p>
+      </div>
+      <div class="pie__urgencias">
+        <h2>¿Estás en peligro?</h2>
+        <ul>
+          <li><a href="tel:123"><strong>123</strong> Emergencias</a></li>
+          <li><a href="tel:155"><strong>155</strong> Mujeres, 24 horas</a></li>
+          <li><a href="tel:141"><strong>141</strong> Niños en riesgo</a></li>
+          <li><a href="tel:122"><strong>122</strong> Fiscalía</a></li>
+        </ul>
+      </div>
+      <div class="pie__links">
+        <button type="button" data-accion="privacidad">Privacidad y datos</button>
+        <button type="button" data-accion="accesibilidad">Accesibilidad</button>
+        <button type="button" data-accion="portal">Para entidades</button>
+      </div>
+    </div>
+    <div class="contenedor pie__legal">
+      <p>Esto es una orientación, no la decisión de un juez. Prototipo con datos ficticios de demostración · Hackatón GovTech 2026.</p>
+    </div>
+  </footer>
+
+  <!-- Botón flotante de urgencia -->
+  <a class="urgente-flotante liquid" href="tel:123" data-urgente>
+    <svg class="icon" aria-hidden="true"><use href="#i-telefono"/></svg><span>¿En peligro? <strong>123</strong></span>
+  </a>
+
+  <!-- ===================== DIÁLOGOS ===================== -->
+  <dialog class="dialogo" id="dlg-accesibilidad" aria-labelledby="dlg-acc-titulo">
+    <div class="dialogo__cabecera">
+      <h2 id="dlg-acc-titulo">A tu manera</h2>
+      <button class="btn-glass btn-glass--icono liquid" type="button" data-cerrar aria-label="Cerrar"><svg class="icon" aria-hidden="true"><use href="#i-cerrar"/></svg></button>
+    </div>
+    <p>Ajusta la página para que te quede cómoda. Se aplica de inmediato.</p>
+    <div class="ajustes">
+      <div class="ajustes__interruptores">
+        <label class="interruptor"><span>Letra más grande</span><input type="checkbox" data-pref="texto-grande"><i aria-hidden="true"></i></label>
+        <label class="interruptor"><span>Alto contraste</span><input type="checkbox" data-pref="alto-contraste"><i aria-hidden="true"></i></label>
+        <label class="interruptor"><span>Lectura fácil</span><input type="checkbox" data-pref="lectura-facil"><i aria-hidden="true"></i></label>
+        <label class="interruptor"><span>Menos movimiento</span><input type="checkbox" data-pref="menos-movimiento"><i aria-hidden="true"></i></label>
+      </div>
+      <fieldset class="ajustes__voz">
+        <legend>Lectura en voz alta</legend>
+        <label class="ajuste-rango" for="pref-velocidad"><span>Velocidad: <output data-vel-out>1</output>×</span>
+          <input type="range" id="pref-velocidad" min="0.6" max="1.4" step="0.1" value="1" data-pref-velocidad></label>
+        <div class="ajuste-rango">
+          <label for="pref-voz">Voz</label>
+          <div class="ajuste-voz">
+            <select id="pref-voz" data-pref-voz><option value="">Automática · preferir Colombia</option></select>
+            <button class="btn btn--contorno" type="button" data-probar-voz><svg class="icon" aria-hidden="true"><use href="#i-altavoz"/></svg> Probar</button>
+          </div>
+        </div>
+      </fieldset>
+    </div>
+  </dialog>
+
+  <dialog class="dialogo" id="dlg-privacidad" aria-labelledby="dlg-priv-titulo">
+    <div class="dialogo__cabecera">
+      <h2 id="dlg-priv-titulo">Cómo cuidamos tus datos</h2>
+      <button class="btn-glass btn-glass--icono liquid" type="button" data-cerrar aria-label="Cerrar"><svg class="icon" aria-hidden="true"><use href="#i-cerrar"/></svg></button>
+    </div>
+    <ul class="lista-check">
+      <li>Solo usamos lo que nos cuentas para orientarte (Ley 1581 de 2012).</li>
+      <li>Pedimos permiso por separado para usar el micrófono, guardar tu caso o redactar un escrito.</li>
+      <li>Esta versión de prueba no guarda nada al cerrar la página.</li>
+      <li>No enviamos ni presentamos escritos a tu nombre. Tú decides cuándo y dónde.</li>
+      <li>En WhatsApp puedes escribir <strong>BORRAR</strong> en cualquier momento.</li>
+    </ul>
+    <p class="nota-suave">Documento de trabajo del equipo: la política definitiva debe validarse antes de publicar.</p>
+  </dialog>
+
+  <dialog class="dialogo" id="dlg-portal" aria-labelledby="dlg-portal-titulo">
+    <div class="dialogo__cabecera">
+      <h2 id="dlg-portal-titulo">Portal de entidades</h2>
+      <button class="btn-glass btn-glass--icono liquid" type="button" data-cerrar aria-label="Cerrar"><svg class="icon" aria-hidden="true"><use href="#i-cerrar"/></svg></button>
+    </div>
+    <p>El portal institucional es un acceso separado, con usuarios y permisos por rol. Allí las entidades reciben el diagnóstico técnico o la PQR, cargan documentos y actualizan el expediente.</p>
+    <p class="nota-suave">Aún no hay integración institucional activa en este prototipo. Las entidades interesadas pueden escribir al equipo de cercanIA.</p>
+  </dialog>
+
+  <div class="toast" role="status" aria-live="polite" data-toast></div>
+
+  <!-- ===================== SCRIPTS ===================== -->
+  <script src="assets/js/config.js"></script>
+  <script src="assets/data/cercania-data.js"></script>
+  <script src="assets/js/core/utils.js"></script>
+  <script src="assets/js/core/nlu.js"></script>
+  <script src="assets/js/core/voz.js"></script>
+  <script src="assets/js/core/motion.js"></script>
+  <script src="assets/js/core/a11y.js"></script>
+  <script src="assets/js/core/store.js"></script>
+  <script src="assets/js/core/legal.js"></script>
+  <script src="assets/js/core/bot.js"></script>
+  <script src="assets/js/modules/asistente.js"></script>
+  <script src="assets/js/modules/pqr.js"></script>
+  <script src="assets/js/modules/carta.js"></script>
+  <script src="assets/js/modules/pasaporte.js"></script>
+  <script src="assets/js/modules/whatsapp.js"></script>
+  <script src="assets/js/modules/observatorio.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>

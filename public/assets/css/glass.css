@@ -1,0 +1,191 @@
+/* ==========================================================================
+   Liquid Glass
+   Capas: 1) desenfoque + saturación del fondo, 2) refracción SVG (Chromium),
+   3) borde especular, 4) brillo que sigue al puntero, 5) rebote elástico.
+   ========================================================================== */
+.liquid {
+  --lg-tinte: rgba(255, 255, 255, .22);
+  --lg-borde: rgba(255, 255, 255, .7);
+  --lg-brillo: rgba(255, 255, 255, .65);
+  --mx: 50%;
+  --my: 0%;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  color: var(--verde-900);
+  background:
+    linear-gradient(160deg, rgba(255, 255, 255, .5) 0%, rgba(255, 255, 255, .08) 55%, rgba(255, 255, 255, .22) 100%),
+    var(--lg-tinte);
+  -webkit-backdrop-filter: blur(12px) saturate(1.9) brightness(1.06);
+  backdrop-filter: blur(12px) saturate(1.9) brightness(1.06);
+  border: 1px solid rgba(255, 255, 255, .35);
+  box-shadow:
+    inset 0 1.5px 0 rgba(255, 255, 255, .95),
+    inset 0 -1px 1px rgba(255, 255, 255, .35),
+    inset 0 0 22px rgba(255, 255, 255, .28),
+    0 1px 2px rgba(3, 38, 25, .1),
+    0 10px 28px -10px rgba(3, 38, 25, .45);
+  transition:
+    transform var(--t-med) var(--ease-spring),
+    box-shadow var(--t-med) var(--ease-out),
+    background-color var(--t-med) var(--ease-out);
+  will-change: transform;
+}
+
+/* Refracción real del fondo (solo navegadores Chromium; los demás conservan el desenfoque) */
+html.refraccion .liquid {
+  -webkit-backdrop-filter: url(#lg-refraccion) blur(5px) saturate(1.9) brightness(1.06);
+  backdrop-filter: url(#lg-refraccion) blur(5px) saturate(1.9) brightness(1.06);
+}
+
+/* Borde especular */
+.liquid::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1.4px;
+  background: linear-gradient(135deg, var(--lg-borde), rgba(255, 255, 255, 0) 38%, rgba(255, 255, 255, 0) 62%, var(--lg-borde));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Brillo que sigue al puntero */
+.liquid::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  background: radial-gradient(140px circle at var(--mx) var(--my), var(--lg-brillo), transparent 62%);
+  opacity: 0;
+  mix-blend-mode: soft-light;
+  transition: opacity var(--t-med) var(--ease-out);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.liquid > * { position: relative; z-index: 2; }
+
+@media (hover: hover) {
+  .liquid:hover {
+    transform: translateY(-2px) scale(1.035);
+    box-shadow:
+      inset 0 1.5px 0 rgba(255, 255, 255, 1),
+      inset 0 -1px 1px rgba(255, 255, 255, .45),
+      inset 0 0 26px rgba(255, 255, 255, .38),
+      0 2px 4px rgba(3, 38, 25, .1),
+      0 18px 36px -12px rgba(3, 38, 25, .5);
+  }
+  .liquid:hover::after { opacity: 1; }
+}
+.liquid:active { transform: scale(.955); transition-duration: 90ms; }
+
+/* Variante oscura: sobre fondos verdes */
+.liquid--oscuro {
+  --lg-tinte: rgba(3, 38, 25, .28);
+  --lg-borde: rgba(255, 255, 255, .55);
+  --lg-brillo: rgba(255, 255, 255, .5);
+  color: #fff;
+  background:
+    linear-gradient(160deg, rgba(255, 255, 255, .22) 0%, rgba(255, 255, 255, .02) 55%, rgba(255, 255, 255, .1) 100%),
+    var(--lg-tinte);
+}
+
+/* Variante cálida: acento durazno (Escuchar) */
+.liquid--calido {
+  --lg-tinte: rgba(255, 181, 143, .55);
+  color: #3b1d10;
+}
+.liquid--calido[aria-pressed="true"] { --lg-tinte: rgba(7, 86, 56, .85); color: #fff; }
+
+/* Botón de vidrio estándar */
+.btn-glass {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .6rem;
+  min-height: 48px;
+  padding: .7rem 1.3rem;
+  border-radius: var(--r-pill);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: var(--fs-md);
+  line-height: 1;
+  text-decoration: none;
+  cursor: pointer;
+}
+.btn-glass .icon { width: 1.3em; height: 1.3em; }
+
+.btn-glass--icono { width: 52px; height: 52px; padding: 0; }
+
+/* Control segmentado con indicador de vidrio que se desliza */
+.segmentado {
+  --x: 0px;
+  --w: 0px;
+  position: relative;
+  display: inline-flex;
+  gap: .25rem;
+  padding: .35rem;
+  border-radius: var(--r-pill);
+  background: rgba(6, 61, 42, .07);
+  border: 1px solid var(--linea);
+  max-width: 100%;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.segmentado::-webkit-scrollbar { display: none; }
+.segmentado__indicador {
+  position: absolute;
+  top: .35rem;
+  bottom: .35rem;
+  left: 0;
+  width: var(--w);
+  transform: translateX(var(--x));
+  border-radius: var(--r-pill);
+  transition: transform 520ms var(--ease-spring), width 520ms var(--ease-spring);
+  pointer-events: none;
+  z-index: 0;
+  --lg-tinte: rgba(255, 255, 255, .55);
+}
+.segmentado button {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  min-height: 46px;
+  padding: .55rem 1.15rem;
+  border: 0;
+  border-radius: var(--r-pill);
+  background: none;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: var(--fs-sm);
+  color: var(--texto-suave);
+  white-space: nowrap;
+  transition: color var(--t-med) var(--ease-out);
+}
+.segmentado button[aria-selected="true"],
+.segmentado button[aria-pressed="true"] { color: var(--verde-900); }
+.segmentado--oscuro { background: rgba(255, 255, 255, .1); border-color: rgba(255, 255, 255, .2); }
+.segmentado--oscuro button { color: rgba(255, 255, 255, .75); }
+.segmentado--oscuro button[aria-pressed="true"] { color: var(--verde-900); }
+.segmentado--oscuro .segmentado__indicador { --lg-tinte: rgba(255, 255, 255, .8); }
+
+html.alto-contraste .liquid {
+  background: #fff;
+  color: #000;
+  border: 2px solid #000;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+html.alto-contraste .liquid--oscuro,
+html.alto-contraste .liquid--calido[aria-pressed="true"] { background: #000; color: #fff; }
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .liquid { background: rgba(255, 252, 246, .92); }
+  .liquid--oscuro { background: rgba(3, 38, 25, .85); }
+}

@@ -1,0 +1,52 @@
+{
+  "CJ": {
+    "nombre": "Casa de Justicia Bosa Centro",
+    "texto": "Carrera 81D # 59A-59 Sur. De lunes a viernes, de 7:30 de la mañana a 4:00 de la tarde. Teléfono (601) 377 9595, opción 1. WhatsApp 317 362 9201. Línea gratis 01 8000 11 3090.",
+    "fuente": "scj.gov.co/atencion-ciudadano/casas-de-justicia (actualizada 26-03-2026) y bogota.gov.co. Consultado con Croma el 13-12-2026."
+  },
+  "ICBF": {
+    "nombre": "ICBF, Centro Zonal Bosa",
+    "texto": "Calle 65 Sur # 80C-56, Bosa Centro. De lunes a viernes, de 8:00 de la mañana a 5:00 de la tarde. Teléfono (601) 437 7630. Línea gratis 01 8000 91 80 80.",
+    "fuente": "icbf.gov.co/centro-zonal-bosa. Consultado con Croma el 13-12-2026."
+  },
+  "COMISARIA": {
+    "nombre": "Comisaría de Familia Bosa 1, dentro de la Casa de Justicia Bosa Centro",
+    "texto": "Carrera 81D # 59A-59 Sur. De lunes a viernes, de 7:00 de la mañana a 11:00 de la noche. Teléfono (601) 380 8400.",
+    "fuente": "Directorio gratuito de Bogotá (D11), verificado el 12-12-2026. El directorio de MinJusticia registra la Carrera 81A # 59A-85 Sur: es la misma manzana."
+  },
+  "PERSONERIA": {
+    "nombre": "Personería de Bogotá, SuperCADE Bosa",
+    "texto": "Avenida Calle 57R Sur # 72D-12. De lunes a viernes, de 7:00 de la mañana a 4:00 de la tarde. Para pedir una conciliación, llega antes de las 2:00 de la tarde. Teléfono (601) 208 3600.",
+    "fuente": "personeriabogota.gov.co (sedes y canales de atención) y bogota.gov.co/servicios/cades/supercade-bosa. Consultado con Croma el 13-12-2026."
+  },
+  "INSPECCION": {
+    "nombre": "Inspección de Policía de Bosa, dentro de la Casa de Justicia Bosa Centro",
+    "texto": "Carrera 81D # 59A-59 Sur. De lunes a viernes, de 7:30 de la mañana a 4:00 de la tarde. Teléfono (601) 377 9595, opción 1.",
+    "fuente": "scj.gov.co: en la sede funcionan las Inspecciones 7A y 7B. Directorio gratuito de Bogotá (D03)."
+  },
+  "CONSULTORIO": {
+    "nombre": "Consultorio Jurídico de la Universidad Libre",
+    "texto": "Calle 8 # 5-80, centro de Bogotá. De lunes a viernes, de 7:00 de la mañana a 7:00 de la noche. Teléfono (601) 382 1062.",
+    "fuente": "MinJusticia, directorio de consultorios jurídicos (datos.gov.co 4cym-4b76), consultado el 13-12-2026. La app muestra el consultorio más cercano."
+  },
+  "DEFENSORIA": {
+    "nombre": "Defensoría del Pueblo, Regional Bogotá",
+    "texto": "Carrera 9 # 16-21, piso 1, oficina 108. De lunes a viernes, de 8:00 de la mañana a 4:00 de la tarde. Línea gratis 01 8000 914 814. Teléfono (601) 314 4000.",
+    "fuente": "defensoria.gov.co/directorio-de-dependencias, verificado el 12-12-2026."
+  },
+  "MINTRABAJO": {
+    "nombre": "Ministerio del Trabajo",
+    "texto": "Llama gratis a la línea 120. Pregunta cuál es la inspección de trabajo más cercana a ti.",
+    "fuente": "Simulación de 30 casos. Ana debe confirmar la sede de Bosa (pendiente)."
+  },
+  "SIC": {
+    "nombre": "Superintendencia de Industria y Comercio (SIC)",
+    "texto": "Puedes poner tu queja en la página sic.gov.co. Si no tienes internet, en el SuperCADE Bosa te orientan.",
+    "fuente": "Ley 1480 de 2011. Ana debe confirmar el canal presencial en Bosa (pendiente)."
+  },
+  "FISCALIA": {
+    "nombre": "Fiscalía General de la Nación",
+    "texto": "Llama gratis a la línea 122. También puedes denunciar en la Casa de Justicia Bosa Centro, Carrera 81D # 59A-59 Sur.",
+    "fuente": "Directorio gratuito de Bogotá (D03): la Fiscalía funciona en la Casa de Justicia Bosa Centro."
+  }
+}

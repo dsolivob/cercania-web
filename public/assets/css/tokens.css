@@ -1,0 +1,81 @@
+/* ==========================================================================
+   cercanIA · Design tokens (Brand Toolkit)
+   Paleta: #075638 · #063D2A · #A9BDA8 · #DCE8DC · #C8795B · #20251F
+   ========================================================================== */
+:root {
+  /* Marca */
+  --verde: #075638;
+  --verde-700: #0a6a46;
+  --verde-900: #063d2a;
+  --verde-950: #032619;
+  --salvia: #a9bda8;
+  --menta: #dce8dc;
+  --terracota: #c8795b;
+  --durazno: #ffb58f;
+  --tinta: #20251f;
+
+  /* Superficies */
+  --crema: #f4ecdf;
+  --crema-2: #fbf3e6;
+  --papel: #fffcf6;
+  --linea: rgba(6, 61, 42, .14);
+  --linea-fuerte: rgba(6, 61, 42, .28);
+  --texto: var(--verde-900);
+  --texto-suave: #45584f;
+  --peligro: #a3341b;
+  --foco: #1368ba;
+
+  /* Tipografía */
+  --font-display: "Baloo 2", ui-rounded, "Arial Rounded MT Bold", "Trebuchet MS", system-ui, sans-serif;
+  --font-body: "Nunito", ui-rounded, "Segoe UI", system-ui, -apple-system, sans-serif;
+  --fs-xs: .875rem;
+  --fs-sm: 1rem;
+  --fs-md: 1.125rem;
+  --fs-lg: clamp(1.2rem, 1.1rem + .4vw, 1.4rem);
+  --fs-xl: clamp(1.6rem, 1.3rem + 1.2vw, 2.25rem);
+  --fs-2xl: clamp(2.2rem, 1.6rem + 2.6vw, 3.6rem);
+  --fs-hero: clamp(2.8rem, 1.6rem + 5.4vw, 6.4rem);
+
+  /* Espacio (ritmo de 8 px) */
+  --s-1: .25rem; --s-2: .5rem; --s-3: .75rem; --s-4: 1rem; --s-5: 1.5rem;
+  --s-6: 2rem; --s-7: 3rem; --s-8: 4rem; --s-9: 6rem; --s-10: 8rem;
+  --borde: clamp(1.25rem, 5vw, 5rem);
+  --ancho: 1240px;
+
+  /* Formas */
+  --r-sm: 12px; --r-md: 20px; --r-lg: 28px; --r-xl: 40px; --r-pill: 999px;
+
+  /* Sombras */
+  --sombra-1: 0 1px 2px rgba(3, 38, 25, .06), 0 2px 8px rgba(3, 38, 25, .05);
+  --sombra-2: 0 2px 6px rgba(3, 38, 25, .06), 0 12px 32px -8px rgba(3, 38, 25, .18);
+  --sombra-3: 0 4px 10px rgba(3, 38, 25, .08), 0 30px 60px -18px rgba(3, 38, 25, .35);
+
+  /* Movimiento */
+  --ease-out: cubic-bezier(.22, 1, .36, 1);
+  --ease-in-out: cubic-bezier(.65, 0, .35, 1);
+  --ease-spring: cubic-bezier(.34, 1.56, .64, 1);
+  --t-fast: 160ms;
+  --t-med: 320ms;
+  --t-slow: 700ms;
+
+  /* Preferencias de accesibilidad (las cambia "A tu manera") */
+  --escala: 1;
+  color-scheme: light;
+}
+
+/* Alto contraste */
+html.alto-contraste {
+  --verde: #003322;
+  --verde-900: #000;
+  --texto: #000;
+  --texto-suave: #111;
+  --crema: #fff;
+  --crema-2: #fff;
+  --papel: #fff;
+  --menta: #eef5ee;
+  --linea: #000;
+  --linea-fuerte: #000;
+  --terracota: #8a3a1c;
+}
+
+html.texto-grande { --escala: 1.18; }

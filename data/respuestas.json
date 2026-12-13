@@ -1,0 +1,1652 @@
+{
+  "version": "1.0",
+  "fecha": "2026-12-13",
+  "trato": "tú",
+  "respuestas": [
+    {
+      "caso": 1,
+      "grupo": "Alimentos",
+      "titulo": "Fijar por primera vez la cuota de un hijo o hija",
+      "ruta": "FAM_ALI_001",
+      "hay_peligro": false,
+      "pantalla": {
+        "parrafo_principal": "Tu hijo o hija tiene derecho a una cuota cada mes. Pide una cita gratis en el ICBF para acordarla. No necesitas abogado para esa cita. Si no llegan a un acuerdo, pide un papel que lo diga. Se llama constancia y con él puedes seguir.",
+        "boton_entender_mejor": "Sabemos que sacar adelante a tu hijo o hija sin ayuda no es fácil. La ley dice que los dos padres deben aportar. No es un favor: es un derecho del niño o la niña. En el ICBF, una persona neutral los ayuda a acordar cuánto se paga y en qué fecha. Si se ponen de acuerdo, queda escrito en un papel que vale como una orden. Si no, te dan la constancia y puedes pedirle la cuota a un juez, con ayuda gratis."
+      },
+      "documentos_en_orden": [
+        {
+          "orden": 1,
+          "documento": "Tu cédula",
+          "por_que": "Para saber que eres tú."
+        },
+        {
+          "orden": 2,
+          "documento": "El registro civil de nacimiento de tu hijo o hija",
+          "por_que": "Muestra quién es el papá o la mamá. Sin él no se puede fijar la cuota."
+        },
+        {
+          "orden": 3,
+          "documento": "Una lista de lo que gastas cada mes en tu hijo o hija",
+          "por_que": "Sirve para calcular cuánto necesita. Puede estar escrita a mano."
+        },
+        {
+          "orden": 4,
+          "documento": "Recibos o fotos de facturas: colegio, comida, transporte, salud",
+          "por_que": "Prueban lo que escribiste en la lista."
+        },
+        {
+          "orden": 5,
+          "documento": "Lo que sepas de la otra persona: dónde vive, su teléfono y dónde trabaja",
+          "por_que": "Así la pueden citar a la reunión. Si no lo sabes, dilo en la cita."
+        }
+      ],
+      "como_llevarlos": "Pon los papeles en una carpeta o en una bolsa, en el orden de la lista. Lleva el original y una fotocopia de cada uno. Entrega solo la fotocopia y guarda el original. Las fotos, los chats y los audios pueden ir en tu celular. No los borres.",
+      "adonde_ir": "ICBF",
+      "si_no_resuelven": {
+        "texto": "Si allí no te resuelven, no te quedes sin ayuda. Ve a la Defensoría del Pueblo o a un consultorio jurídico. Allí te asesora gratis un abogado o estudiantes de derecho con sus profesores.",
+        "lugares": [
+          "DEFENSORIA",
+          "CONSULTORIO"
+        ]
+      },
+      "si_no_sabe": "Está bien no saberlo. En el ICBF revisan si ya hay una cuota.",
+      "cierre": "Esto es una orientación, no la decisión de un juez. Si algo cambia o no entiendes, vuelve a preguntar. Aquí estamos.",
+      "botones": [
+        "Volver",
+        "Corregir lo que entendí",
+        "No sé",
+        "Hablar con alguien"
+      ]
+    },
+    {
+      "caso": 2,
+      "grupo": "Alimentos",
+      "titulo": "Cobrar cuotas atrasadas que ya estaban fijadas",
+      "ruta": "FAM_ALI_006",
+      "hay_peligro": false,
+      "pantalla": {
+        "parrafo_principal": "La cuota ya está fijada. No tienes que negociarla otra vez. El acta que firmaron sirve para cobrar lo que debe. Un consultorio jurídico te ayuda gratis a pedirle al juez que cobre, por ejemplo descontando del sueldo.",
+        "boton_entender_mejor": "Tú hiciste lo que tocaba: firmaron un acuerdo. Que la otra persona no cumpla no es culpa tuya. Ese papel que guardaste es muy valioso. Con él, un juez puede ordenar que le descuenten la plata del sueldo. No tienes que volver a sentarte a negociar. Anota cada mes que no pagó: eso ayuda mucho."
+      },
+      "documentos_en_orden": [
+        {
+          "orden": 1,
+          "documento": "Tu cédula",
+          "por_que": "Para saber que eres tú."
+        },
+        {
+          "orden": 2,
+          "documento": "El acta o la decisión donde quedó fijada la cuota",
+          "por_que": "Es el papel que obliga a pagar. Entrega solo la fotocopia."
+        },
+        {
+          "orden": 3,
+          "documento": "El registro civil de nacimiento de tu hijo o hija",
+          "por_que": "Muestra para quién es la cuota."
+        },
+        {
+          "orden": 4,
+          "documento": "Una lista de los meses sin pago y cuánto falta cada mes",
+          "por_que": "Así se sabe cuánto debe en total."
+        },
+        {
+          "orden": 5,
+          "documento": "Los comprobantes de lo que sí pagó",
+          "por_que": "Para que la cuenta quede bien hecha."
+        },
+        {
+          "orden": 6,
+          "documento": "El nombre de la empresa donde trabaja, si lo sabes",
+          "por_que": "Sirve para pedir que descuenten del sueldo."
+        }
+      ],
+      "como_llevarlos": "Pon los papeles en una carpeta o en una bolsa, en el orden de la lista. Lleva el original y una fotocopia de cada uno. Entrega solo la fotocopia y guarda el original. Las fotos, los chats y los audios pueden ir en tu celular. No los borres.",
+      "adonde_ir": "CONSULTORIO",
+      "si_no_resuelven": {
+        "texto": "Si allí no te resuelven, no te quedes sin ayuda. Ve a la Defensoría del Pueblo o a un consultorio jurídico. Allí te asesora gratis un abogado o estudiantes de derecho con sus profesores.",
+        "lugares": [
+          "DEFENSORIA"
+        ]
+      },
+      "si_no_sabe": "Pide una copia del acta en el ICBF o donde la firmaron. Llama gratis al 01 8000 91 80 80.",
+      "cierre": "Esto es una orientación, no la decisión de un juez. Si algo cambia o no entiendes, vuelve a preguntar. Aquí estamos.",
+      "botones": [
+        "Volver",
+        "Corregir lo que entendí",
+        "No sé",
+        "Hablar con alguien"
+      ]
+    },
+    {
+      "caso": 3,
+      "grupo": "Alimentos",
+      "titulo": "Aumentar la cuota",
+      "ruta": "FAM_ALI_003",
+      "hay_peligro": false,
+      "pantalla": {
+        "parrafo_principal": "Puedes pedir que la cuota suba, porque tu hijo o hija necesita más que antes. Primero se intenta un acuerdo gratis en el ICBF. Si no llegan a un acuerdo, pide la constancia para seguir.",
+        "boton_entender_mejor": "Los niños crecen y sus gastos también: colegio, terapias, ropa. La ley lo sabe. Por eso una cuota se puede cambiar cuando las cosas cambian. En la reunión muestras con recibos cuánto se gastaba antes y cuánto ahora. Si se ponen de acuerdo, queda escrito. Si no, con la constancia le puedes pedir el cambio a un juez."
+      },
+      "documentos_en_orden": [
+        {
+          "orden": 1,
+          "documento": "Tu cédula",
+          "por_que": "Para saber que eres tú."
+        },
+        {
+          "orden": 2,
+          "documento": "El papel donde quedó fijada la cuota",
+          "por_que": "Muestra cuánto se paga hoy."
+        },
+        {
+          "orden": 3,
+          "documento": "El registro civil de nacimiento de tu hijo o hija",
+          "por_que": "Muestra para quién es la cuota."
+        },
+        {
+          "orden": 4,
+          "documento": "Recibos de los gastos de antes",
+          "por_que": "Para comparar."
+        },
+        {
+          "orden": 5,
+          "documento": "Recibos de los gastos de ahora",
+          "por_que": "Prueban que hoy se necesita más."
+        },
+        {
+          "orden": 6,
+          "documento": "Una lista corta de los gastos nuevos",
+          "por_que": "Ayuda a explicarlo rápido en la reunión."
+        }
+      ],
+      "como_llevarlos": "Pon los papeles en una carpeta o en una bolsa, en el orden de la lista. Lleva el original y una fotocopia de cada uno. Entrega solo la fotocopia y guarda el original. Las fotos, los chats y los audios pueden ir en tu celular. No los borres.",
+      "adonde_ir": "ICBF",
+      "si_no_resuelven": {
+        "texto": "Si allí no te resuelven, no te quedes sin ayuda. Ve a la Defensoría del Pueblo o a un consultorio jurídico. Allí te asesora gratis un abogado o estudiantes de derecho con sus profesores.",
+        "lugares": [
+          "DEFENSORIA",
+          "CONSULTORIO"
+        ]
+      },
+      "si_no_sabe": "Lleva el papel de la cuota y tus recibos a la Casa de Justicia Bosa Centro. Te orientan gratis.",
+      "cierre": "Esto es una orientación, no la decisión de un juez. Si algo cambia o no entiendes, vuelve a preguntar. Aquí estamos.",
+      "botones": [
+        "Volver",
+        "Corregir lo que entendí",
+        "No sé",
+        "Hablar con alguien"
+      ]
+    },
+    {
+      "caso": 4,
+      "grupo": "Alimentos",
+      "titulo": "Bajar la cuota por pérdida del empleo",
+      "ruta": "FAM_ALI_004",
+      "hay_peligro": false,
+      "pantalla": {
+        "parrafo_principal": "Puedes pedir que la cuota baje porque perdiste el empleo. Mientras tanto, paga lo que puedas y guarda todos los recibos. Primero se intenta un acuerdo gratis en el ICBF.",
+        "boton_entender_mejor": "Quedarte sin trabajo es duro, y se nota que quieres cumplir con tus hijos. Ojo: la cuota no baja sola. Sigue igual hasta que haya un acuerdo o un juez la cambie. Por eso es importante pedir el cambio pronto y no dejar de pagar. Cada peso que des, déjalo registrado. Esos recibos te protegen."
+      },
+      "documentos_en_orden": [
+        {
+          "orden": 1,
+          "documento": "Tu cédula",
+          "por_que": "Para saber que eres tú."
+        },
+        {
+          "orden": 2,
+          "documento": "El papel donde quedó fijada la cuota",
+          "por_que": "Muestra cuánto se paga hoy."
+        },
+        {
+          "orden": 3,
+          "documento": "El registro civil de nacimiento de tus hijos",
+          "por_que": "Muestra para quién es la cuota."
+        },
+        {
+          "orden": 4,
+          "documento": "La carta de despido o la liquidación",
+          "por_que": "Prueba que perdiste el empleo."
+        },
+        {
+          "orden": 5,
+          "documento": "Prueba de lo que ganas ahora, si tienes alguna",
+          "por_que": "Muestra cuánto puedes pagar."
+        },
+        {
+          "orden": 6,
+          "documento": "Los recibos de lo que has pagado",
+          "por_que": "Muestran que sigues cumpliendo como puedes."
+        }
+      ],
+      "como_llevarlos": "Pon los papeles en una carpeta o en una bolsa, en el orden de la lista. Lleva el original y una fotocopia de cada uno. Entrega solo la fotocopia y guarda el original. Las fotos, los chats y los audios pueden ir en tu celular. No los borres.",
+      "adonde_ir": "ICBF",
+      "si_no_resuelven": {
+        "texto": "Si allí no te resuelven, no te quedes sin ayuda. Ve a la Defensoría del Pueblo o a un consultorio jurídico. Allí te asesora gratis un abogado o estudiantes de derecho con sus profesores.",
+        "lugares": [
+          "DEFENSORIA",
+          "CONSULTORIO"
+        ]
+      },
+      "si_no_sabe": "Lleva el papel de la cuota a la Casa de Justicia Bosa Centro. Te orientan gratis.",
+      "cierre": "Esto es una orientación, no la decisión de un juez. Si algo cambia o no entiendes, vuelve a preguntar. Aquí estamos.",
+      "botones": [
+        "Volver",
+        "Corregir lo que entendí",
+        "No sé",
+        "Hablar con alguien"
+      ]
+    },
+    {
+      "caso": 5,
+      "grupo": "Alimentos",
+      "titulo": "Ayuda para un hijo o hija mayor de edad que estudia",
+      "ruta": "FAM_ALI_002",
+      "hay_peligro": false,
+      "pantalla": {
+        "parrafo_principal": "Si eres mayor de edad, estudias y no tienes cómo mantenerte, puedes pedir ayuda. Se la pides a tu papá o a tu mamá. Primero se intenta un acuerdo gratis en la Casa de Justicia.",
+        "boton_entender_mejor": "Cumplir 18 años no significa que la ayuda se acaba de golpe si todavía estudias y no tienes cómo mantenerte. La diferencia es que ahora la decisión de pedirla es tuya. Nadie la puede pedir por ti, pero puedes ir con alguien. En la reunión muestras que estudias y cuánto necesitas. Si no hay acuerdo, te ayudan gratis a seguir."
+      },
+      "documentos_en_orden": [
+        {
+          "orden": 1,
+          "documento": "La cédula de quien estudia",
+          "por_que": "Es quien pide la ayuda."
+        },
+        {
+          "orden": 2,
+          "documento": "El registro civil de nacimiento",
+          "por_que": "Muestra quién es el papá o la mamá."
+        },
+        {
+          "orden": 3,
+          "documento": "Un certificado de estudio de este semestre",
+          "por_que": "Prueba que estudias."
+        },
+        {
+          "orden": 4,
+          "documento": "El recibo de la matrícula",
+          "por_que": "Muestra cuánto cuesta estudiar."
+        },
+        {
+          "orden": 5,
+          "documento": "Una lista de gastos del mes",
+          "por_que": "Muestra cuánto necesitas."
+        }
+      ],
+      "como_llevarlos": "Pon los papeles en una carpeta o en una bolsa, en el orden de la lista. Lleva el original y una fotocopia de cada uno. Entrega solo la fotocopia y guarda el original. Las fotos, los chats y los audios pueden ir en tu celular. No los borres.",
+      "adonde_ir": "CJ",
+      "si_no_resuelven": {
+        "texto": "Si allí no te resuelven, no te quedes sin ayuda. Ve a la Defensoría del Pueblo o a un consultorio jurídico. Allí te asesora gratis un abogado o estudiantes de derecho con sus profesores.",
+        "lugares": [
+          "DEFENSORIA",
+          "CONSULTORIO"
+        ]
+      },
+      "si_no_sabe": "Ve a un consultorio jurídico con el certificado de estudio. Te dicen gratis si procede.",
+      "cierre": "Esto es una orientación, no la decisión de un juez. Si algo cambia o no entiendes, vuelve a preguntar. Aquí estamos.",
+      "botones": [
+        "Volver",
+        "Corregir lo que entendí",
+        "No sé",
+        "Hablar con alguien"
+      ]
+    },
+    {
+      "caso": 6,
+      "grupo": "Alimentos",
+      "titulo": "Ayuda para una madre o un padre mayor",
+      "ruta": "FAM_ALI_008",
+      "hay_peligro": false,
+      "pantalla": {
+        "parrafo_principal": "Una persona mayor puede pedir ayuda económica a sus hijos. La decisión de pedirla es de ella. Puede ir con alguien. Primero se intenta un acuerdo gratis en la Casa de Justicia.",
+        "boton_entender_mejor": "La ley dice que los hijos deben ayudar a sus padres cuando lo necesitan. Pero es la persona mayor quien decide si quiere pedirlo. Pregúntale con calma qué quiere. Si dice que sí, pueden ir juntos a una reunión para acordar cuánto pone cada hijo. Muchas familias lo arreglan así, sin pelear."
+      },
+      "documentos_en_orden": [
+        {
+          "orden": 1,
+          "documento": "La cédula de la persona mayor",
+          "por_que": "Es quien pide la ayuda."
+        },
+        {
+          "orden": 2,
+          "documento": "Los registros civiles de nacimiento de los hijos",
+          "por_que": "Prueban que son sus hijos."
+        },
+        {
+          "orden": 3,
+          "documento": "Fórmulas médicas y facturas de salud",
+          "por_que": "Muestran lo que necesita."
+        },
+        {
+          "orden": 4,
+          "documento": "Una lista de gastos de comida, vivienda y salud",
+          "por_que": "Muestra cuánto necesita cada mes."
+        },
+        {
+          "orden": 5,
+          "documento": "Dónde viven y trabajan los hijos, si lo sabes",
+          "por_que": "Así los pueden citar."
+        }
+      ],
+      "como_llevarlos": "Pon los papeles en una carpeta o en una bolsa, en el orden de la lista. Lleva el original y una fotocopia de cada uno. Entrega solo la fotocopia y guarda el original. Las fotos, los chats y los audios pueden ir en tu celular. No los borres.",
+      "adonde_ir": "CJ",
+      "si_no_resuelven": {
+        "texto": "Si allí no te resuelven, no te quedes sin ayuda. Ve a la Defensoría del Pueblo o a un consultorio jurídico. Allí te asesora gratis un abogado o estudiantes de derecho con sus profesores.",
+        "lugares": [
+          "DEFENSORIA",
+          "CONSULTORIO"
+        ]
+      },
+      "si_no_sabe": "Vayan juntos a la Casa de Justicia Bosa Centro. Allí los orientan gratis.",
+      "cierre": "Esto es una orientación, no la decisión de un juez. Si algo cambia o no entiendes, vuelve a preguntar. Aquí estamos.",
+      "botones": [
+        "Volver",
+        "Corregir lo que entendí",
+        "No sé",
+        "Hablar con alguien"
+      ]
+    },
+    {
+      "caso": 7,
+      "grupo": "Alimentos",
+      "titulo": "Cuota de alimentos cuando hay violencia en la pareja",
+      "ruta": "FAM_CON_003",
+      "hay_peligro": true,
+      "pantalla": {
+        "parrafo_principal": "Si estás en peligro ahora, llama al 123. Si hay niños en riesgo, llama también al 141. No busques acuerdos ni encuentros con quien te hace daño. Ve a la Comisaría de Familia: allí te protegen. La cuota se pide después, cuando estés a salvo.",
+        "boton_entender_mejor": "Lo que estás viviendo no es tu culpa. Mereces estar a salvo, y tus hijos también. Primero va tu protección: la plata puede esperar unos días. La Comisaría de Familia puede ordenar que esa persona se aleje de ti y de los niños. Después te ayudan a pedir la cuota sin que tengas que sentarte frente a quien te hizo daño. Si quieres hablar con alguien, la línea 155 orienta las 24 horas."
+      },
+      "documentos_en_orden": [
+        {
+          "orden": 1,
+          "documento": "Nada. Para pedir protección no necesitas papeles",
+          "por_que": "Lo importante es que llegues a salvo."
+        },
+        {
+          "orden": 2,
+          "documento": "Si puedes llevarla sin riesgo: tu cédula",
+          "por_que": "Para saber que eres tú."
+        },
+        {
+          "orden": 3,
+          "documento": "Si puedes llevarlos sin riesgo: fotos, mensajes o audios de las amenazas, en tu celular",
+          "por_que": "Ayudan a la Comisaría a protegerte. No los muestres a quien te hace daño."
+        },
+        {
+          "orden": 4,
+          "documento": "Si puedes llevarlos sin riesgo: el registro civil de tus hijos",
+          "por_que": "Sirve después para pedir la cuota."
+        }
+      ],
+      "como_llevarlos": "Si estás en peligro, no esperes a tener papeles. Cuando estés a salvo: pon los papeles en una carpeta o en una bolsa, en el orden de la lista. Lleva el original y una fotocopia de cada uno. Entrega solo la fotocopia y guarda el original. Las fotos, los chats y los audios pueden ir en tu celular. No los borres.",
+      "adonde_ir": "COMISARIA",
+      "si_no_resuelven": {
+        "texto": "Si allí no te resuelven, no te quedes sin ayuda. Ve a la Defensoría del Pueblo o a un consultorio jurídico. Allí te asesora gratis un abogado o estudiantes de derecho con sus profesores.",
+        "lugares": [
+          "DEFENSORIA",
+          "CONSULTORIO"
+        ]
+      },
+      "si_no_sabe": "Si dudas, trátalo como peligro: llama al 123.",
+      "cierre": "Esto es una orientación, no la decisión de un juez. Si algo cambia o no entiendes, vuelve a preguntar. Aquí estamos.",
+      "botones": [
+        "Volver",
+        "Corregir lo que entendí",
+        "No sé",
+        "Hablar con alguien"
+      ]
+    },
+    {
+      "caso": 8,
+      "grupo": "Alimentos",
+      "titulo": "No sabe si ya hay una cuota fijada",
+      "ruta": "orientacion_humana",
+      "hay_peligro": false,
+      "pantalla": {
+        "parrafo_principal": "Está bien no saberlo. No vamos a adivinar. En la Casa de Justicia te ayudan gratis a averiguar si ya hay una cuota. Si estás en peligro, llama al 123.",
+        "boton_entender_mejor": "Mucha gente no recuerda si firmó algo, y es normal. Lo que cambia todo es esto: si ya hay un papel, se cobra. Si no hay, se pide la cuota por primera vez. Una persona puede buscar si existe ese papel y decirte cuál es tu camino. Es mejor averiguarlo bien que empezar por el camino equivocado."
+      },
+      "documentos_en_orden": [
+        {
+          "orden": 1,
+          "documento": "Tu cédula",
+          "por_que": "Para saber que eres tú."
+        },
+        {
+          "orden": 2,
+          "documento": "El registro civil de nacimiento de tu hijo o hija",
+          "por_que": "Sirve para buscar si ya hay una cuota."
+        },
+        {
+          "orden": 3,
+          "documento": "Cualquier papel que tengas, aunque no sepas qué es",
+          "por_que": "Puede ser el acta que buscas."
+        },
+        {
+          "orden": 4,
+          "documento": "Comprobantes de lo que te han pagado",
+          "por_que": "Muestran cómo ha sido el pago."
+        }
+      ],
+      "como_llevarlos": "Pon los papeles en una carpeta o en una bolsa, en el orden de la lista. Lleva el original y una fotocopia de cada uno. Entrega solo la fotocopia y guarda el original. Las fotos, los chats y los audios pueden ir en tu celular. No los borres.",
+      "adonde_ir": "CJ",
+      "si_no_resuelven": {
+        "texto": "Si allí no te resuelven, no te quedes sin ayuda. Ve a la Defensoría del Pueblo o a un consultorio jurídico. Allí te asesora gratis un abogado o estudiantes de derecho con sus profesores.",
+        "lugares": [
+          "DEFENSORIA",
+          "CONSULTORIO"
+        ]
+      },
+      "si_no_sabe": "Esta es la respuesta para «No sé»: una persona te ayuda a averiguarlo.",
+      "cierre": "Esto es una orientación, no la decisión de un juez. Si algo cambia o no entiendes, vuelve a preguntar. Aquí estamos.",
+      "botones": [
+        "Volver",
+        "Corregir lo que entendí",
+        "No sé",
+        "Hablar con alguien"
+      ]
+    },
+    {
+      "caso": 9,
+      "grupo": "Arriendo",
+      "titulo": "El inquilino no paga el arriendo",
+      "ruta": "CIV_ARR_005",
+      "hay_peligro": false,
+      "pantalla": {
+        "parrafo_principal": "Primero intenta un acuerdo por escrito: una fecha para entregar la casa y un plan de pagos. No cambies la chapa ni saques sus cosas: eso te puede traer problemas. Si no hay acuerdo, pide una conciliación gratis en la Casa de Justicia.",
+        "boton_entender_mejor": "Entendemos tu angustia: es tu casa y necesitas esa plata. Aun así, la ley no permite sacar a alguien por la fuerza. Solo un juez puede ordenar que se vaya. Muchas veces un acuerdo escrito resuelve todo más rápido que un juicio. Si no funciona, con el contrato le puedes pedir al juez que te devuelvan la casa."
+      },
+      "documentos_en_orden": [
+        {
+          "orden": 1,
+          "documento": "Tu cédula",
+          "por_que": "Para saber que eres tú."
+        },
+        {
+          "orden": 2,
+          "documento": "El contrato de arriendo",
+          "por_que": "Muestra lo que acordaron."
+        },
+        {
+          "orden": 3,
+          "documento": "Los recibos de los pagos que sí te hicieron",
+          "por_que": "Para que la cuenta quede bien."
+        },
+        {
+          "orden": 4,
+          "documento": "Una lista de los meses sin pago",
+          "por_que": "Muestra cuánto se debe."
+        },
+        {
+          "orden": 5,
+          "documento": "Los mensajes con el inquilino",
+          "por_que": "Muestran que intentaste arreglar."
+        }
+      ],
+      "como_llevarlos": "Pon los papeles en una carpeta o en una bolsa, en el orden de la lista. Lleva el original y una fotocopia de cada uno. Entrega solo la fotocopia y guarda el original. Las fotos, los chats y los audios pueden ir en tu celular. No los borres.",
+      "adonde_ir": "CJ",
+      "si_no_resuelven": {
+        "texto": "Si allí no te resuelven, no te quedes sin ayuda. Ve a la Defensoría del Pueblo o a un consultorio jurídico. Allí te asesora gratis un abogado o estudiantes de derecho con sus profesores.",
+        "lugares": [
+          "DEFENSORIA",
+          "CONSULTORIO"
+        ]
+      },
+      "si_no_sabe": "Lleva el contrato a un consultorio jurídico. Te orientan gratis.",
+      "cierre": "Esto es una orientación, no la decisión de un juez. Si algo cambia o no entiendes, vuelve a preguntar. Aquí estamos.",
+      "botones": [
+        "Volver",
+        "Corregir lo que entendí",
+        "No sé",
+        "Hablar con alguien"
+      ]
+    },
+    {
+      "caso": 10,
+      "grupo": "Arriendo",
+      "titulo": "El dueño no arregla y cortó el agua",
+      "ruta": "CIV_ARR_007",
+      "hay_peligro": false,
+      "pantalla": {
+        "parrafo_principal": "Guarda pruebas: fotos, fechas y mensajes. Pide el arreglo por escrito al dueño y guarda una copia. Si no responde, pide una mediación gratis en la Casa de Justicia.",
+        "boton_entender_mejor": "Vivir sin agua, y más con niños, es muy difícil. Tienes razón en buscar ayuda. Si estás al día con el arriendo, el dueño debe hacer los arreglos necesarios. No puede cortarte el agua para presionarte. Pedirlo por escrito deja constancia de que avisaste. Si no hay solución, una persona neutral los ayuda a acordar el arreglo."
+      },
+      "documentos_en_orden": [
+        {
+          "orden": 1,
+          "documento": "Tu cédula",
+          "por_que": "Para saber que eres tú."
+        },
+        {
+          "orden": 2,
+          "documento": "El contrato de arriendo",
+          "por_que": "Muestra lo que acordaron."
+        },
+        {
+          "orden": 3,
+          "documento": "Los recibos del arriendo",
+          "por_que": "Prueban que estás al día."
+        },
+        {
+          "orden": 4,
+          "documento": "Fotos y videos con fecha del daño y del corte de agua",
+          "por_que": "Prueban lo que pasa."
+        },
+        {
+          "orden": 5,
+          "documento": "La copia de la carta en la que pediste el arreglo",
+          "por_que": "Prueba que avisaste."
+        },
+        {
+          "orden": 6,
+          "documento": "Las facturas del agua",
+          "por_que": "Muestran que el servicio se cortó."
+        }
+      ],
+      "como_llevarlos": "Pon los papeles en una carpeta o en una bolsa, en el orden de la lista. Lleva el original y una fotocopia de cada uno. Entrega solo la fotocopia y guarda el original. Las fotos, los chats y los audios pueden ir en tu celular. No los borres.",
+      "adonde_ir": "CJ",
+      "si_no_resuelven": {
+        "texto": "Si allí no te resuelven, no te quedes sin ayuda. Ve a la Defensoría del Pueblo o a un consultorio jurídico. Allí te asesora gratis un abogado o estudiantes de derecho con sus profesores.",
+        "lugares": [
+          "DEFENSORIA",
+          "CONSULTORIO"
+        ]
+      },
+      "si_no_sabe": "Guarda fotos y recibos. Ve a la Casa de Justicia Bosa Centro. Te orientan gratis.",
+      "cierre": "Esto es una orientación, no la decisión de un juez. Si algo cambia o no entiendes, vuelve a preguntar. Aquí estamos.",
+      "botones": [
+        "Volver",
+        "Corregir lo que entendí",
+        "No sé",
+        "Hablar con alguien"
+      ]
+    },
+    {
+      "caso": 11,
+      "grupo": "Arriendo",
+      "titulo": "Quiere entregar la casa antes de tiempo",
+      "ruta": "CIV_ARR_001",
+      "hay_peligro": false,
+      "pantalla": {
+        "parrafo_principal": "Puedes acordar con el dueño la fecha de entrega. Avisa por escrito y guarda la prueba del envío. Mira en el contrato si hay que avisar antes o pagar algo. Si no se ponen de acuerdo, pide una conciliación gratis en la Casa de Justicia.",
+        "boton_entender_mejor": "A veces la vida cambia y toca mudarse antes. Se puede hacer bien. La ley pide avisar con tiempo. A veces pide pagar algo, pero no siempre todos los meses que faltan. Lo mejor es hablar con el dueño y dejar el acuerdo por escrito. Si el dueño no quiere recibir la casa, te ayudan gratis a resolverlo."
+      },
+      "documentos_en_orden": [
+        {
+          "orden": 1,
+          "documento": "Tu cédula",
+          "por_que": "Para saber que eres tú."
+        },
+        {
+          "orden": 2,
+          "documento": "El contrato de arriendo",
+          "por_que": "Dice cuánto tiempo falta y qué hay que hacer para terminarlo."
+        },
+        {
+          "orden": 3,
+          "documento": "Los recibos del arriendo",
+          "por_que": "Prueban que estás al día."
+        },
+        {
+          "orden": 4,
+          "documento": "La copia del aviso y la prueba de que lo enviaste",
+          "por_que": "Prueba que avisaste a tiempo."
+        }
+      ],
+      "como_llevarlos": "Pon los papeles en una carpeta o en una bolsa, en el orden de la lista. Lleva el original y una fotocopia de cada uno. Entrega solo la fotocopia y guarda el original. Las fotos, los chats y los audios pueden ir en tu celular. No los borres.",
+      "adonde_ir": "CJ",
+      "si_no_resuelven": {
+        "texto": "Si allí no te resuelven, no te quedes sin ayuda. Ve a la Defensoría del Pueblo o a un consultorio jurídico. Allí te asesora gratis un abogado o estudiantes de derecho con sus profesores.",
+        "lugares": [
+          "DEFENSORIA",
+          "CONSULTORIO"
+        ]
+      },
+      "si_no_sabe": "Lleva el contrato a un consultorio jurídico antes de enviar cualquier aviso.",
+      "cierre": "Esto es una orientación, no la decisión de un juez. Si algo cambia o no entiendes, vuelve a preguntar. Aquí estamos.",
+      "botones": [
+        "Volver",
+        "Corregir lo que entendí",
+        "No sé",
+        "Hablar con alguien"
+      ]
+    },
+    {
+      "caso": 12,
+      "grupo": "Arriendo",
+      "titulo": "Cobrarle al codeudor",
+      "ruta": "CIV_ARR_009",
+      "hay_peligro": false,
+      "pantalla": {
+        "parrafo_principal": "Puedes cobrarle a quien firmó como codeudor. Envíale por escrito lo que se debe y un plan de pagos. Si no paga, pide una conciliación gratis en la Personería.",
+        "boton_entender_mejor": "El codeudor firmó para responder si el inquilino no pagaba. Por eso le puedes cobrar. Empieza por una carta clara: cuánto se debe y cómo puede pagar. Muchas personas pagan cuando ven las cuentas claras. Si no, el contrato puede servir para cobrar ante un juez."
+      },
+      "documentos_en_orden": [
+        {
+          "orden": 1,
+          "documento": "Tu cédula",
+          "por_que": "Para saber que eres tú."
+        },
+        {
+          "orden": 2,
+          "documento": "El contrato firmado por el codeudor",
+          "por_que": "Prueba que se comprometió a pagar."
+        },
+        {
+          "orden": 3,
+          "documento": "La prueba de que te entregaron la casa",
+          "por_que": "Muestra hasta cuándo se cobra."
+        },
+        {
+          "orden": 4,
+          "documento": "Una lista de lo que se debe: arriendo y servicios",
+          "por_que": "Muestra cuánto cobras."
+        },
+        {
+          "orden": 5,
+          "documento": "Las facturas de servicios sin pagar",
+          "por_que": "Prueban esa parte de la deuda."
+        },
+        {
+          "orden": 6,
+          "documento": "La copia de la carta de cobro",
+          "por_que": "Prueba que intentaste arreglar."
+        }
+      ],
+      "como_llevarlos": "Pon los papeles en una carpeta o en una bolsa, en el orden de la lista. Lleva el original y una fotocopia de cada uno. Entrega solo la fotocopia y guarda el original. Las fotos, los chats y los audios pueden ir en tu celular. No los borres.",
+      "adonde_ir": "PERSONERIA",
+      "si_no_resuelven": {
+        "texto": "Si allí no te resuelven, no te quedes sin ayuda. Ve a la Defensoría del Pueblo o a un consultorio jurídico. Allí te asesora gratis un abogado o estudiantes de derecho con sus profesores.",
+        "lugares": [
+          "DEFENSORIA",
+          "CONSULTORIO"
+        ]
+      },
+      "si_no_sabe": "Lleva el contrato a un consultorio jurídico. Revisan quién firmó y qué se puede cobrar.",
+      "cierre": "Esto es una orientación, no la decisión de un juez. Si algo cambia o no entiendes, vuelve a preguntar. Aquí estamos.",
+      "botones": [
+        "Volver",
+        "Corregir lo que entendí",
+        "No sé",
+        "Hablar con alguien"
+      ]
+    },
+    {
+      "caso": 13,
+      "grupo": "Arriendo",
+      "titulo": "Lo están sacando de la casa por la fuerza",
+      "ruta": "CIV_ARR_011",
+      "hay_peligro": true,
+      "pantalla": {
+        "parrafo_principal": "Aléjate y llama al 123. Nadie puede sacarte sin una orden de una autoridad. No pelees. No esperes papeles. Cuando estés a salvo, la Inspección de Policía te ayuda a volver y a recuperar tus cosas.",
+        "boton_entender_mejor": "Lo que está pasando no está permitido. Aunque debas un mes, nadie puede sacarte a la fuerza. Primero tú y tu familia: las cosas se recuperan después. La Policía puede proteger tu lugar. Luego, una autoridad te ayuda a volver o a recuperar lo tuyo."
+      },
+      "documentos_en_orden": [
+        {
+          "orden": 1,
+          "documento": "Nada. Para llamar al 123 no necesitas papeles",
+          "por_que": "Lo importante es que estés a salvo."
+        },
+        {
+          "orden": 2,
+          "documento": "Después: tu cédula",
+          "por_que": "Para saber que eres tú."
+        },
+        {
+          "orden": 3,
+          "documento": "Después: el contrato o los recibos del arriendo",
+          "por_que": "Prueban que vivías allí."
+        },
+        {
+          "orden": 4,
+          "documento": "Después: una lista y fotos de tus cosas",
+          "por_que": "Sirven para recuperarlas."
+        }
+      ],
+      "como_llevarlos": "Si estás en peligro, no esperes a tener papeles. Cuando estés a salvo: pon los papeles en una carpeta o en una bolsa, en el orden de la lista. Lleva el original y una fotocopia de cada uno. Entrega solo la fotocopia y guarda el original. Las fotos, los chats y los audios pueden ir en tu celular. No los borres.",
+      "adonde_ir": "INSPECCION",
+      "si_no_resuelven": {
+        "texto": "Si allí no te resuelven, no te quedes sin ayuda. Ve a la Defensoría del Pueblo o a un consultorio jurídico. Allí te asesora gratis un abogado o estudiantes de derecho con sus profesores.",
+        "lugares": [
+          "DEFENSORIA",
+          "CONSULTORIO"
+        ]
+      },
+      "si_no_sabe": "Si dudas, trátalo como peligro: llama al 123.",
+      "cierre": "Esto es una orientación, no la decisión de un juez. Si algo cambia o no entiendes, vuelve a preguntar. Aquí estamos.",
+      "botones": [
+        "Volver",
+        "Corregir lo que entendí",
+        "No sé",
+        "Hablar con alguien"
+      ]
+    },
+    {
+      "caso": 14,
+      "grupo": "Arriendo",
+      "titulo": "Le cambiaron la chapa y no puede entrar",
+      "ruta": "CIV_ARR_012",
+      "hay_peligro": true,
+      "pantalla": {
+        "parrafo_principal": "Si te amenazan, llama al 123. No fuerces la puerta ni pelees. Ve hoy a la Inspección de Policía, en la Casa de Justicia. Allí piden que te dejen volver a entrar.",
+        "boton_entender_mejor": "Que te dejen por fuera y con tus cosas adentro es muy injusto. Es normal que te sientas así. El dueño no puede hacerlo, aunque le debas plata. Una autoridad de policía puede ordenar que te dejen entrar. La deuda, si existe, se arregla aparte."
+      },
+      "documentos_en_orden": [
+        {
+          "orden": 1,
+          "documento": "Tu cédula",
+          "por_que": "Para saber que eres tú."
+        },
+        {
+          "orden": 2,
+          "documento": "El contrato o los recibos del arriendo",
+          "por_que": "Prueban que vives allí."
+        },
+        {
+          "orden": 3,
+          "documento": "Una lista de tus cosas que quedaron adentro",
+          "por_que": "Sirve para recuperarlas."
+        },
+        {
+          "orden": 4,
+          "documento": "Fotos de la puerta y de la chapa nueva",
+          "por_que": "Prueban lo que pasó."
+        },
+        {
+          "orden": 5,
+          "documento": "Los mensajes con el dueño",
+          "por_que": "Muestran lo que te dijo."
+        }
+      ],
+      "como_llevarlos": "Si estás en peligro, no esperes a tener papeles. Cuando estés a salvo: pon los papeles en una carpeta o en una bolsa, en el orden de la lista. Lleva el original y una fotocopia de cada uno. Entrega solo la fotocopia y guarda el original. Las fotos, los chats y los audios pueden ir en tu celular. No los borres.",
+      "adonde_ir": "INSPECCION",
+      "si_no_resuelven": {
+        "texto": "Si allí no te resuelven, no te quedes sin ayuda. Ve a la Defensoría del Pueblo o a un consultorio jurídico. Allí te asesora gratis un abogado o estudiantes de derecho con sus profesores.",
+        "lugares": [
+          "DEFENSORIA",
+          "CONSULTORIO"
+        ]
+      },
+      "si_no_sabe": "Si dudas del peligro, llama al 123.",
+      "cierre": "Esto es una orientación, no la decisión de un juez. Si algo cambia o no entiendes, vuelve a preguntar. Aquí estamos.",
+      "botones": [
+        "Volver",
+        "Corregir lo que entendí",
+        "No sé",
+        "Hablar con alguien"
+      ]
+    },
+    {
+      "caso": 15,
+      "grupo": "Deuda",
+      "titulo": "Le prestó plata de palabra (poca plata)",
+      "ruta": "CIV_DEU_005",
+      "hay_peligro": false,
+      "pantalla": {
+        "parrafo_principal": "Primero intenta un acuerdo por escrito: cuánto, en cuántas cuotas y en qué fechas. Si no funciona, pide una conciliación gratis en la Personería. Por lo que te deben, puedes cobrar sin abogado.",
+        "boton_entender_mejor": "Prestar de buena fe y que no te paguen duele, sobre todo si es alguien cercano. Aunque no firmaron nada, los mensajes y la transferencia sirven como prueba. Primero intenta que te pague por las buenas, con un plan escrito. Si no, puedes ir ante un juez sin abogado, porque la plata no es mucha."
+      },
+      "documentos_en_orden": [
+        {
+          "orden": 1,
+          "documento": "Tu cédula",
+          "por_que": "Para saber que eres tú."
+        },
+        {
+          "orden": 2,
+          "documento": "El comprobante de la transferencia o del retiro",
+          "por_que": "Prueba que prestaste la plata."
+        },
+        {
+          "orden": 3,
+          "documento": "Los chats donde hablan del préstamo",
+          "por_que": "Prueban que era un préstamo."
+        },
+        {
+          "orden": 4,
+          "documento": "Una lista de lo que te ha devuelto",
+          "por_que": "Muestra cuánto falta."
+        },
+        {
+          "orden": 5,
+          "documento": "Dónde vive la otra persona, si lo sabes",
+          "por_que": "Así la pueden citar."
+        }
+      ],
+      "como_llevarlos": "Pon los papeles en una carpeta o en una bolsa, en el orden de la lista. Lleva el original y una fotocopia de cada uno. Entrega solo la fotocopia y guarda el original. Las fotos, los chats y los audios pueden ir en tu celular. No los borres.",
+      "adonde_ir": "PERSONERIA",
+      "si_no_resuelven": {
+        "texto": "Si allí no te resuelven, no te quedes sin ayuda. Ve a la Defensoría del Pueblo o a un consultorio jurídico. Allí te asesora gratis un abogado o estudiantes de derecho con sus profesores.",
+        "lugares": [
+          "DEFENSORIA",
+          "CONSULTORIO"
+        ]
+      },
+      "si_no_sabe": "En un consultorio jurídico te ayudan gratis a calcularlo. Lleva tus mensajes y comprobantes.",
+      "cierre": "Esto es una orientación, no la decisión de un juez. Si algo cambia o no entiendes, vuelve a preguntar. Aquí estamos.",
+      "botones": [
+        "Volver",
+        "Corregir lo que entendí",
+        "No sé",
+        "Hablar con alguien"
+      ]
+    },
+    {
+      "caso": 16,
+      "grupo": "Deuda",
+      "titulo": "Le prestó plata de palabra (mucha plata)",
+      "ruta": "CIV_DEU_017",
+      "hay_peligro": false,
+      "pantalla": {
+        "parrafo_principal": "Primero intenta un acuerdo con una conciliación gratis en la Personería. Por lo que te deben, si vas donde un juez necesitas abogado. Si no puedes pagarlo, pide uno gratis en la Defensoría del Pueblo.",
+        "boton_entender_mejor": "Es mucha plata y entendemos tu preocupación. Puede haber discusión sobre si fue un préstamo o una inversión. Por eso las pruebas son tan importantes. Intentar un acuerdo primero puede ahorrarte tiempo y dinero. Si toca ir al juez, hay formas de tener abogado sin pagar: se llama «amparo de pobreza»."
+      },
+      "documentos_en_orden": [
+        {
+          "orden": 1,
+          "documento": "Tu cédula",
+          "por_que": "Para saber que eres tú."
+        },
+        {
+          "orden": 2,
+          "documento": "Los comprobantes de cada consignación",
+          "por_que": "Prueban cuánto entregaste."
+        },
+        {
+          "orden": 3,
+          "documento": "Los chats y audios donde hablan del préstamo",
+          "por_que": "Prueban que era un préstamo."
+        },
+        {
+          "orden": 4,
+          "documento": "Una lista de lo que te ha devuelto",
+          "por_que": "Muestra cuánto falta."
+        },
+        {
+          "orden": 5,
+          "documento": "Dónde vive la otra persona, si lo sabes",
+          "por_que": "Así la pueden citar."
+        }
+      ],
+      "como_llevarlos": "Pon los papeles en una carpeta o en una bolsa, en el orden de la lista. Lleva el original y una fotocopia de cada uno. Entrega solo la fotocopia y guarda el original. Las fotos, los chats y los audios pueden ir en tu celular. No los borres.",
+      "adonde_ir": "PERSONERIA",
+      "si_no_resuelven": {
+        "texto": "Si allí no te resuelven, no te quedes sin ayuda. Ve a la Defensoría del Pueblo o a un consultorio jurídico. Allí te asesora gratis un abogado o estudiantes de derecho con sus profesores.",
+        "lugares": [
+          "DEFENSORIA",
+          "CONSULTORIO"
+        ]
+      },
+      "si_no_sabe": "En un consultorio jurídico te ayudan gratis a calcularlo.",
+      "cierre": "Esto es una orientación, no la decisión de un juez. Si algo cambia o no entiendes, vuelve a preguntar. Aquí estamos.",
+      "botones": [
+        "Volver",
+        "Corregir lo que entendí",
+        "No sé",
+        "Hablar con alguien"
+      ]
+    },
+    {
+      "caso": 17,
+      "grupo": "Deuda",
+      "titulo": "Tiene un pagaré vencido",
+      "ruta": "CIV_DEU_001",
+      "hay_peligro": false,
+      "pantalla": {
+        "parrafo_principal": "Primero intenta un acuerdo por escrito con una fecha de pago. Ese papel puede servir para cobrar ante un juez. Lleva el pagaré a un consultorio jurídico: lo revisan gratis. No esperes mucho, porque el tiempo para cobrar se puede acabar.",
+        "boton_entender_mejor": "Tienes un papel firmado, y eso te da fuerza. Un pagaré es una promesa de pago por escrito. Si está bien hecho, un juez puede ordenar el pago. En el consultorio revisan si tu papel sirve y cuánto tiempo te queda. Mientras tanto, cuídalo como si fuera plata."
+      },
+      "documentos_en_orden": [
+        {
+          "orden": 1,
+          "documento": "Tu cédula",
+          "por_que": "Para saber que eres tú."
+        },
+        {
+          "orden": 2,
+          "documento": "El pagaré original y una fotocopia",
+          "por_que": "Es la prueba de la deuda. Muestra el original, pero no lo entregues: deja solo la fotocopia."
+        },
+        {
+          "orden": 3,
+          "documento": "Una lista de lo que te ha pagado",
+          "por_que": "Muestra cuánto falta."
+        },
+        {
+          "orden": 4,
+          "documento": "Los mensajes donde te promete pagar",
+          "por_que": "Ayudan a mostrar la deuda."
+        }
+      ],
+      "como_llevarlos": "Pon los papeles en una carpeta o en una bolsa, en el orden de la lista. Lleva el original y una fotocopia de cada uno. Entrega solo la fotocopia y guarda el original. Las fotos, los chats y los audios pueden ir en tu celular. No los borres.",
+      "adonde_ir": "CONSULTORIO",
+      "si_no_resuelven": {
+        "texto": "Si allí no te resuelven, no te quedes sin ayuda. Ve a la Defensoría del Pueblo o a un consultorio jurídico. Allí te asesora gratis un abogado o estudiantes de derecho con sus profesores.",
+        "lugares": [
+          "DEFENSORIA"
+        ]
+      },
+      "si_no_sabe": "Lleva el papel a un consultorio jurídico. Lo revisan gratis.",
+      "cierre": "Esto es una orientación, no la decisión de un juez. Si algo cambia o no entiendes, vuelve a preguntar. Aquí estamos.",
+      "botones": [
+        "Volver",
+        "Corregir lo que entendí",
+        "No sé",
+        "Hablar con alguien"
+      ]
+    },
+    {
+      "caso": 18,
+      "grupo": "Deuda",
+      "titulo": "Le devolvieron un cheque",
+      "ruta": "CIV_DEU_002",
+      "hay_peligro": false,
+      "pantalla": {
+        "parrafo_principal": "Guarda el cheque original. No lo entregues. Pide al banco el papel que dice por qué lo devolvió. Lleva los dos a un consultorio jurídico: revisan gratis cómo cobrar. No esperes, porque el tiempo para cobrar un cheque es corto.",
+        "boton_entender_mejor": "Recibir un cheque sin fondos es frustrante. La buena noticia es que el cheque y el papel del banco son pruebas fuertes. El plazo para cobrar un cheque es más corto que el de otras deudas. Por eso conviene moverse pronto. En el consultorio te dicen si te conviene un acuerdo o ir directo al juez."
+      },
+      "documentos_en_orden": [
+        {
+          "orden": 1,
+          "documento": "Tu cédula",
+          "por_que": "Para saber que eres tú."
+        },
+        {
+          "orden": 2,
+          "documento": "El cheque original y una fotocopia",
+          "por_que": "Es la prueba de la deuda. No entregues el original."
+        },
+        {
+          "orden": 3,
+          "documento": "El papel del banco que dice por qué lo devolvió",
+          "por_que": "Prueba que el cheque no se pagó."
+        },
+        {
+          "orden": 4,
+          "documento": "La factura o el papel de por qué te dieron el cheque",
+          "por_que": "Explica de dónde viene la deuda."
+        }
+      ],
+      "como_llevarlos": "Pon los papeles en una carpeta o en una bolsa, en el orden de la lista. Lleva el original y una fotocopia de cada uno. Entrega solo la fotocopia y guarda el original. Las fotos, los chats y los audios pueden ir en tu celular. No los borres.",
+      "adonde_ir": "CONSULTORIO",
+      "si_no_resuelven": {
+        "texto": "Si allí no te resuelven, no te quedes sin ayuda. Ve a la Defensoría del Pueblo o a un consultorio jurídico. Allí te asesora gratis un abogado o estudiantes de derecho con sus profesores.",
+        "lugares": [
+          "DEFENSORIA"
+        ]
+      },
+      "si_no_sabe": "Pide el papel en el banco y ve a un consultorio jurídico.",
+      "cierre": "Esto es una orientación, no la decisión de un juez. Si algo cambia o no entiendes, vuelve a preguntar. Aquí estamos.",
+      "botones": [
+        "Volver",
+        "Corregir lo que entendí",
+        "No sé",
+        "Hablar con alguien"
+      ]
+    },
+    {
+      "caso": 19,
+      "grupo": "Deuda",
+      "titulo": "Tiene muchas deudas y no puede pagar",
+      "ruta": "CIV_DEU_006",
+      "hay_peligro": false,
+      "pantalla": {
+        "parrafo_principal": "Puedes buscar un acuerdo con todos a quienes les debes, al mismo tiempo. Se hace en un centro de conciliación autorizado. Empieza en un consultorio jurídico: te ayudan gratis a ordenar tus cuentas y te dicen dónde hacerlo.",
+        "boton_entender_mejor": "Cuando las deudas se juntan, cuesta hasta dormir. No eres la única persona que pasa por esto. Existe un camino para negociar con todos a la vez, con reglas claras. Así no tienes que pelear con cada uno por separado. Nadie puede acosarte ni amenazarte para cobrarte. El primer paso es ordenar tus cuentas, y te ayudan gratis."
+      },
+      "documentos_en_orden": [
+        {
+          "orden": 1,
+          "documento": "Tu cédula",
+          "por_que": "Para saber que eres tú."
+        },
+        {
+          "orden": 2,
+          "documento": "Una lista de tus deudas: a quién, cuánto y desde cuándo",
+          "por_que": "Es lo primero que te van a pedir."
+        },
+        {
+          "orden": 3,
+          "documento": "Los extractos y las cartas de cobro",
+          "por_que": "Prueban cada deuda."
+        },
+        {
+          "orden": 4,
+          "documento": "Prueba de lo que ganas cada mes",
+          "por_que": "Muestra cuánto puedes pagar."
+        },
+        {
+          "orden": 5,
+          "documento": "Una lista de tus gastos del mes",
+          "por_que": "Muestra lo que necesitas para vivir."
+        },
+        {
+          "orden": 6,
+          "documento": "Una lista de lo que tienes: casa, moto, ahorros",
+          "por_que": "La piden para hacer el acuerdo."
+        }
+      ],
+      "como_llevarlos": "Pon los papeles en una carpeta o en una bolsa, en el orden de la lista. Lleva el original y una fotocopia de cada uno. Entrega solo la fotocopia y guarda el original. Las fotos, los chats y los audios pueden ir en tu celular. No los borres.",
+      "adonde_ir": "CONSULTORIO",
+      "si_no_resuelven": {
+        "texto": "Si allí no te resuelven, no te quedes sin ayuda. Ve a la Defensoría del Pueblo o a un consultorio jurídico. Allí te asesora gratis un abogado o estudiantes de derecho con sus profesores.",
+        "lugares": [
+          "DEFENSORIA"
+        ]
+      },
+      "si_no_sabe": "Lleva la lista de tus deudas a un consultorio jurídico.",
+      "cierre": "Esto es una orientación, no la decisión de un juez. Si algo cambia o no entiendes, vuelve a preguntar. Aquí estamos.",
+      "botones": [
+        "Volver",
+        "Corregir lo que entendí",
+        "No sé",
+        "Hablar con alguien"
+      ]
+    },
+    {
+      "caso": 20,
+      "grupo": "Deuda",
+      "titulo": "Préstamo «gota a gota» con amenazas",
+      "ruta": "emergencia",
+      "hay_peligro": true,
+      "pantalla": {
+        "parrafo_principal": "Ponte a salvo y llama al 123. No negocies ni pagues bajo amenaza. Cuando estés a salvo, denuncia gratis en la Fiscalía: llama al 122. La deuda se revisa después.",
+        "boton_entender_mejor": "Nadie tiene derecho a amenazarte, aunque le debas plata. Las amenazas pueden ser un delito y la Fiscalía las investiga. Primero tu vida y la de tu familia. Lo de la deuda viene después, con ayuda. No tienes que enfrentar esto sin apoyo."
+      },
+      "documentos_en_orden": [
+        {
+          "orden": 1,
+          "documento": "Nada. Para llamar al 123 no necesitas papeles",
+          "por_que": "Lo importante es que estés a salvo."
+        },
+        {
+          "orden": 2,
+          "documento": "Para denunciar: tu cédula",
+          "por_que": "Para saber que eres tú."
+        },
+        {
+          "orden": 3,
+          "documento": "Para denunciar: los mensajes y audios de las amenazas, en tu celular",
+          "por_que": "Son la prueba más importante. No los borres."
+        },
+        {
+          "orden": 4,
+          "documento": "Para denunciar: los números desde donde te escriben",
+          "por_que": "Ayudan a encontrar a quienes amenazan."
+        },
+        {
+          "orden": 5,
+          "documento": "Para denunciar: una lista de lo que has pagado",
+          "por_que": "Muestra cuánto te han cobrado."
+        }
+      ],
+      "como_llevarlos": "Si estás en peligro, no esperes a tener papeles. Cuando estés a salvo: pon los papeles en una carpeta o en una bolsa, en el orden de la lista. Lleva el original y una fotocopia de cada uno. Entrega solo la fotocopia y guarda el original. Las fotos, los chats y los audios pueden ir en tu celular. No los borres.",
+      "adonde_ir": "FISCALIA",
+      "si_no_resuelven": {
+        "texto": "Si allí no te resuelven, no te quedes sin ayuda. Ve a la Defensoría del Pueblo o a un consultorio jurídico. Allí te asesora gratis un abogado o estudiantes de derecho con sus profesores.",
+        "lugares": [
+          "DEFENSORIA",
+          "CONSULTORIO"
+        ]
+      },
+      "si_no_sabe": "Si dudas, trátalo como peligro: llama al 123.",
+      "cierre": "Esto es una orientación, no la decisión de un juez. Si algo cambia o no entiendes, vuelve a preguntar. Aquí estamos.",
+      "botones": [
+        "Volver",
+        "Corregir lo que entendí",
+        "No sé",
+        "Hablar con alguien"
+      ]
+    },
+    {
+      "caso": 21,
+      "grupo": "Convivencia",
+      "titulo": "Ruido del vecino",
+      "ruta": "POL_CON_004",
+      "hay_peligro": false,
+      "pantalla": {
+        "parrafo_principal": "Primero intenta un acuerdo con tu vecino sobre horarios y volumen. Si no es seguro hablar, pide una mediación gratis en la Casa de Justicia. Si hay peligro ahora, llama al 123.",
+        "boton_entender_mejor": "Descansar es un derecho, y el ruido de noche cansa a cualquiera. Muchas veces el vecino no sabe cuánto molesta, y una charla tranquila puede bastar. Si no quieres hablar sin compañía, una persona neutral los reúne y los ayuda a acordar. Si nada funciona, la Inspección de Policía puede intervenir."
+      },
+      "documentos_en_orden": [
+        {
+          "orden": 1,
+          "documento": "Tu cédula",
+          "por_que": "Para saber que eres tú."
+        },
+        {
+          "orden": 2,
+          "documento": "Una lista de fechas, horas y cuánto dura el ruido",
+          "por_que": "Muestra que pasa seguido."
+        },
+        {
+          "orden": 3,
+          "documento": "Videos o audios del ruido, en tu celular",
+          "por_que": "Prueban el ruido."
+        },
+        {
+          "orden": 4,
+          "documento": "La dirección del vecino",
+          "por_que": "Así lo pueden citar."
+        }
+      ],
+      "como_llevarlos": "Pon los papeles en una carpeta o en una bolsa, en el orden de la lista. Lleva el original y una fotocopia de cada uno. Entrega solo la fotocopia y guarda el original. Las fotos, los chats y los audios pueden ir en tu celular. No los borres.",
+      "adonde_ir": "CJ",
+      "si_no_resuelven": {
+        "texto": "Si allí no te resuelven, no te quedes sin ayuda. Ve a la Defensoría del Pueblo o a un consultorio jurídico. Allí te asesora gratis un abogado o estudiantes de derecho con sus profesores.",
+        "lugares": [
+          "DEFENSORIA",
+          "CONSULTORIO"
+        ]
+      },
+      "si_no_sabe": "Ve a la Casa de Justicia Bosa Centro. Hacen mediación gratis sin que tengas que ver al vecino antes.",
+      "cierre": "Esto es una orientación, no la decisión de un juez. Si algo cambia o no entiendes, vuelve a preguntar. Aquí estamos.",
+      "botones": [
+        "Volver",
+        "Corregir lo que entendí",
+        "No sé",
+        "Hablar con alguien"
+      ]
+    },
+    {
+      "caso": 22,
+      "grupo": "Convivencia",
+      "titulo": "Mascota en las zonas comunes",
+      "ruta": "POL_CON_006",
+      "hay_peligro": false,
+      "pantalla": {
+        "parrafo_principal": "Primero intenta un acuerdo con el dueño del animal sobre cómo cuidarlo. Si sigue, avisa por escrito a la administración. Si no hay solución, pide una mediación gratis en la Casa de Justicia.",
+        "boton_entender_mejor": "Las mascotas son parte de la familia, y los espacios comunes son de todos. Hablar con calma y proponer algo concreto, como correa y bolsa, suele funcionar. El conjunto también tiene reglas y un comité que puede ayudar. Si no hay acuerdo, una persona neutral los ayuda gratis."
+      },
+      "documentos_en_orden": [
+        {
+          "orden": 1,
+          "documento": "Tu cédula",
+          "por_que": "Para saber que eres tú."
+        },
+        {
+          "orden": 2,
+          "documento": "Fotos o videos con fecha",
+          "por_que": "Prueban lo que pasa."
+        },
+        {
+          "orden": 3,
+          "documento": "Una lista de fechas",
+          "por_que": "Muestra que pasa seguido."
+        },
+        {
+          "orden": 4,
+          "documento": "El reglamento del conjunto, si lo tienes",
+          "por_que": "Dice qué reglas hay para las mascotas."
+        },
+        {
+          "orden": 5,
+          "documento": "La copia de la queja a la administración",
+          "por_que": "Prueba que avisaste."
+        }
+      ],
+      "como_llevarlos": "Pon los papeles en una carpeta o en una bolsa, en el orden de la lista. Lleva el original y una fotocopia de cada uno. Entrega solo la fotocopia y guarda el original. Las fotos, los chats y los audios pueden ir en tu celular. No los borres.",
+      "adonde_ir": "CJ",
+      "si_no_resuelven": {
+        "texto": "Si allí no te resuelven, no te quedes sin ayuda. Ve a la Defensoría del Pueblo o a un consultorio jurídico. Allí te asesora gratis un abogado o estudiantes de derecho con sus profesores.",
+        "lugares": [
+          "DEFENSORIA",
+          "CONSULTORIO"
+        ]
+      },
+      "si_no_sabe": "Ve a la Casa de Justicia Bosa Centro. Hacen mediación gratis.",
+      "cierre": "Esto es una orientación, no la decisión de un juez. Si algo cambia o no entiendes, vuelve a preguntar. Aquí estamos.",
+      "botones": [
+        "Volver",
+        "Corregir lo que entendí",
+        "No sé",
+        "Hablar con alguien"
+      ]
+    },
+    {
+      "caso": 23,
+      "grupo": "Convivencia",
+      "titulo": "Filtración de agua desde el piso de arriba",
+      "ruta": "CIV_RES_012",
+      "hay_peligro": false,
+      "pantalla": {
+        "parrafo_principal": "Pide por escrito una revisión al vecino de arriba y a la administración. Toma fotos con fecha del daño. Si el daño sigue, ve a la Casa de Justicia. Te ayudan gratis a pedir el arreglo y a cobrar el daño.",
+        "boton_entender_mejor": "La humedad daña la casa y la salud, por eso es bueno actuar pronto. Primero hay que saber de dónde viene el agua. Puede ser del vecino o de un tubo común del edificio. Por eso conviene una revisión con la administración. Cuando se sepa, quien sea responsable debe arreglar y responder por el daño."
+      },
+      "documentos_en_orden": [
+        {
+          "orden": 1,
+          "documento": "Tu cédula",
+          "por_que": "Para saber que eres tú."
+        },
+        {
+          "orden": 2,
+          "documento": "El contrato de arriendo o la escritura",
+          "por_que": "Prueba que vives allí o que eres dueño o dueña."
+        },
+        {
+          "orden": 3,
+          "documento": "Fotos con fecha del daño",
+          "por_que": "Muestran cómo avanza."
+        },
+        {
+          "orden": 4,
+          "documento": "La copia de las cartas al vecino y a la administración",
+          "por_que": "Prueban que avisaste."
+        },
+        {
+          "orden": 5,
+          "documento": "Presupuestos o facturas del arreglo",
+          "por_que": "Muestran cuánto cuesta el daño."
+        }
+      ],
+      "como_llevarlos": "Pon los papeles en una carpeta o en una bolsa, en el orden de la lista. Lleva el original y una fotocopia de cada uno. Entrega solo la fotocopia y guarda el original. Las fotos, los chats y los audios pueden ir en tu celular. No los borres.",
+      "adonde_ir": "CJ",
+      "si_no_resuelven": {
+        "texto": "Si allí no te resuelven, no te quedes sin ayuda. Ve a la Defensoría del Pueblo o a un consultorio jurídico. Allí te asesora gratis un abogado o estudiantes de derecho con sus profesores.",
+        "lugares": [
+          "DEFENSORIA",
+          "CONSULTORIO"
+        ]
+      },
+      "si_no_sabe": "Pide por escrito una revisión a la administración. Guarda una copia.",
+      "cierre": "Esto es una orientación, no la decisión de un juez. Si algo cambia o no entiendes, vuelve a preguntar. Aquí estamos.",
+      "botones": [
+        "Volver",
+        "Corregir lo que entendí",
+        "No sé",
+        "Hablar con alguien"
+      ]
+    },
+    {
+      "caso": 24,
+      "grupo": "Convivencia",
+      "titulo": "Daños por la obra del vecino",
+      "ruta": "CIV_RES_013",
+      "hay_peligro": false,
+      "pantalla": {
+        "parrafo_principal": "Primero intenta un acuerdo escrito para que reparen el daño. Guarda fotos de antes y de ahora. Si no hay acuerdo, pide una conciliación gratis en la Casa de Justicia para cobrar el daño.",
+        "boton_entender_mejor": "Ver tu casa dañada por una obra ajena da mucha rabia, con razón. Quien causa un daño debe repararlo: así lo dice la ley. Las fotos de cómo estaba antes son tu mejor prueba. Un acuerdo escrito puede resolverlo rápido. Si no, te ayudan a cobrar."
+      },
+      "documentos_en_orden": [
+        {
+          "orden": 1,
+          "documento": "Tu cédula",
+          "por_que": "Para saber que eres tú."
+        },
+        {
+          "orden": 2,
+          "documento": "Fotos de cómo estaba antes",
+          "por_que": "Prueban que el daño es nuevo."
+        },
+        {
+          "orden": 3,
+          "documento": "Fotos de cómo está ahora",
+          "por_que": "Muestran el daño."
+        },
+        {
+          "orden": 4,
+          "documento": "Presupuestos del arreglo",
+          "por_que": "Muestran cuánto cuesta."
+        },
+        {
+          "orden": 5,
+          "documento": "La copia de las cartas al vecino",
+          "por_que": "Prueban que avisaste."
+        },
+        {
+          "orden": 6,
+          "documento": "La dirección de la obra y el nombre del constructor, si lo sabes",
+          "por_que": "Así los pueden citar."
+        }
+      ],
+      "como_llevarlos": "Pon los papeles en una carpeta o en una bolsa, en el orden de la lista. Lleva el original y una fotocopia de cada uno. Entrega solo la fotocopia y guarda el original. Las fotos, los chats y los audios pueden ir en tu celular. No los borres.",
+      "adonde_ir": "CJ",
+      "si_no_resuelven": {
+        "texto": "Si allí no te resuelven, no te quedes sin ayuda. Ve a la Defensoría del Pueblo o a un consultorio jurídico. Allí te asesora gratis un abogado o estudiantes de derecho con sus profesores.",
+        "lugares": [
+          "DEFENSORIA",
+          "CONSULTORIO"
+        ]
+      },
+      "si_no_sabe": "Toma fotos con fecha y ve a la Casa de Justicia Bosa Centro.",
+      "cierre": "Esto es una orientación, no la decisión de un juez. Si algo cambia o no entiendes, vuelve a preguntar. Aquí estamos.",
+      "botones": [
+        "Volver",
+        "Corregir lo que entendí",
+        "No sé",
+        "Hablar con alguien"
+      ]
+    },
+    {
+      "caso": 25,
+      "grupo": "Convivencia",
+      "titulo": "Le ocuparon el lote",
+      "ruta": "POL_CON_002",
+      "hay_peligro": true,
+      "pantalla": {
+        "parrafo_principal": "No te acerques a quienes entraron. No intentes sacarlos. Llama al 123 para que vaya la Policía. Después ve a la Inspección de Policía, en la Casa de Justicia, para pedir protección del lote.",
+        "boton_entender_mejor": "Es angustiante ver tu lote ocupado. Actuaste rápido y eso ayuda. Cuando la ocupación es reciente, la Policía puede intervenir pronto. No te expongas: tu seguridad vale más que el lote. Después, una autoridad te ayuda a recuperarlo con la ley."
+      },
+      "documentos_en_orden": [
+        {
+          "orden": 1,
+          "documento": "Nada. Para llamar al 123 no necesitas papeles",
+          "por_que": "Lo importante es que estés a salvo."
+        },
+        {
+          "orden": 2,
+          "documento": "Después: tu cédula",
+          "por_que": "Para saber que eres tú."
+        },
+        {
+          "orden": 3,
+          "documento": "Después: la escritura o los recibos del impuesto predial",
+          "por_que": "Prueban que el lote es tuyo o que lo cuidas."
+        },
+        {
+          "orden": 4,
+          "documento": "Después: fotos del lote antes y ahora",
+          "por_que": "Muestran lo que cambió."
+        },
+        {
+          "orden": 5,
+          "documento": "Después: nombres de vecinos que lo vieron",
+          "por_que": "Pueden contar lo que pasó."
+        }
+      ],
+      "como_llevarlos": "Si estás en peligro, no esperes a tener papeles. Cuando estés a salvo: pon los papeles en una carpeta o en una bolsa, en el orden de la lista. Lleva el original y una fotocopia de cada uno. Entrega solo la fotocopia y guarda el original. Las fotos, los chats y los audios pueden ir en tu celular. No los borres.",
+      "adonde_ir": "INSPECCION",
+      "si_no_resuelven": {
+        "texto": "Si allí no te resuelven, no te quedes sin ayuda. Ve a la Defensoría del Pueblo o a un consultorio jurídico. Allí te asesora gratis un abogado o estudiantes de derecho con sus profesores.",
+        "lugares": [
+          "DEFENSORIA",
+          "CONSULTORIO"
+        ]
+      },
+      "si_no_sabe": "Llama al 123. Después ve a la Casa de Justicia Bosa Centro.",
+      "cierre": "Esto es una orientación, no la decisión de un juez. Si algo cambia o no entiendes, vuelve a preguntar. Aquí estamos.",
+      "botones": [
+        "Volver",
+        "Corregir lo que entendí",
+        "No sé",
+        "Hablar con alguien"
+      ]
+    },
+    {
+      "caso": 26,
+      "grupo": "Trabajo",
+      "titulo": "No le pagan el salario",
+      "ruta": "LAB_IND_004",
+      "hay_peligro": false,
+      "pantalla": {
+        "parrafo_principal": "Reclama por escrito tu pago al empleador y guarda una copia. Si no funciona, pide una conciliación gratis en el Ministerio del Trabajo. Llama gratis al 120 para que te digan dónde.",
+        "boton_entender_mejor": "Trabajaste y mereces tu pago. Aunque no firmaste contrato, si cumplías horario y órdenes, eres trabajador o trabajadora. En el Ministerio del Trabajo los reúnen para acordar el pago. Lo que ya te deben no se pierde por firmar un acuerdo."
+      },
+      "documentos_en_orden": [
+        {
+          "orden": 1,
+          "documento": "Tu cédula",
+          "por_que": "Para saber que eres tú."
+        },
+        {
+          "orden": 2,
+          "documento": "Los desprendibles o recibos de pago",
+          "por_que": "Prueban que trabajabas y cuánto ganabas."
+        },
+        {
+          "orden": 3,
+          "documento": "Los mensajes con tu jefe",
+          "por_que": "Prueban que recibías órdenes."
+        },
+        {
+          "orden": 4,
+          "documento": "Una lista de los días trabajados y lo que te deben",
+          "por_que": "Muestra cuánto cobras."
+        },
+        {
+          "orden": 5,
+          "documento": "La copia del reclamo escrito",
+          "por_que": "Prueba que avisaste."
+        },
+        {
+          "orden": 6,
+          "documento": "El nombre y la dirección de la empresa",
+          "por_que": "Así la pueden citar."
+        }
+      ],
+      "como_llevarlos": "Pon los papeles en una carpeta o en una bolsa, en el orden de la lista. Lleva el original y una fotocopia de cada uno. Entrega solo la fotocopia y guarda el original. Las fotos, los chats y los audios pueden ir en tu celular. No los borres.",
+      "adonde_ir": "MINTRABAJO",
+      "si_no_resuelven": {
+        "texto": "Si allí no te resuelven, no te quedes sin ayuda. Ve a la Defensoría del Pueblo o a un consultorio jurídico. Allí te asesora gratis un abogado o estudiantes de derecho con sus profesores.",
+        "lugares": [
+          "DEFENSORIA",
+          "CONSULTORIO"
+        ]
+      },
+      "si_no_sabe": "Llama gratis al Ministerio del Trabajo: 120.",
+      "cierre": "Esto es una orientación, no la decisión de un juez. Si algo cambia o no entiendes, vuelve a preguntar. Aquí estamos.",
+      "botones": [
+        "Volver",
+        "Corregir lo que entendí",
+        "No sé",
+        "Hablar con alguien"
+      ]
+    },
+    {
+      "caso": 27,
+      "grupo": "Salud",
+      "titulo": "La EPS no entrega un medicamento",
+      "ruta": "ADM_DER_004",
+      "hay_peligro": false,
+      "pantalla": {
+        "parrafo_principal": "Puedes poner una tutela. Es un escrito corto para que un juez proteja tu salud. No necesitas abogado. En la Personería te ayudan gratis a escribirla.",
+        "boton_entender_mejor": "Tu salud no puede esperar, y la ley lo sabe. La tutela es una herramienta hecha para que cualquier persona la use, sin abogado. El juez debe decidir en pocos días. En la Personería te ayudan a escribirla para que digas lo importante de forma clara."
+      },
+      "documentos_en_orden": [
+        {
+          "orden": 1,
+          "documento": "Tu cédula",
+          "por_que": "Para saber que eres tú."
+        },
+        {
+          "orden": 2,
+          "documento": "La fórmula médica",
+          "por_que": "Prueba que el médico te mandó el medicamento."
+        },
+        {
+          "orden": 3,
+          "documento": "La orden del médico o la historia clínica",
+          "por_que": "Muestra por qué lo necesitas."
+        },
+        {
+          "orden": 4,
+          "documento": "La respuesta de la EPS o el número de tu solicitud",
+          "por_que": "Prueba que la EPS no lo entregó."
+        },
+        {
+          "orden": 5,
+          "documento": "El nombre de tu EPS",
+          "por_que": "Así saben contra quién va la tutela."
+        }
+      ],
+      "como_llevarlos": "Pon los papeles en una carpeta o en una bolsa, en el orden de la lista. Lleva el original y una fotocopia de cada uno. Entrega solo la fotocopia y guarda el original. Las fotos, los chats y los audios pueden ir en tu celular. No los borres.",
+      "adonde_ir": "PERSONERIA",
+      "si_no_resuelven": {
+        "texto": "Si allí no te resuelven, no te quedes sin ayuda. Ve a la Defensoría del Pueblo o a un consultorio jurídico. Allí te asesora gratis un abogado o estudiantes de derecho con sus profesores.",
+        "lugares": [
+          "DEFENSORIA",
+          "CONSULTORIO"
+        ]
+      },
+      "si_no_sabe": "Llama gratis a la Defensoría del Pueblo: 01 8000 914 814.",
+      "cierre": "Esto es una orientación, no la decisión de un juez. Si algo cambia o no entiendes, vuelve a preguntar. Aquí estamos.",
+      "botones": [
+        "Volver",
+        "Corregir lo que entendí",
+        "No sé",
+        "Hablar con alguien"
+      ]
+    },
+    {
+      "caso": 28,
+      "grupo": "Penal",
+      "titulo": "Un familiar fue capturado",
+      "ruta": "PEN_TRA_001",
+      "hay_peligro": false,
+      "pantalla": {
+        "parrafo_principal": "Si no puede pagar abogado, la Defensoría del Pueblo le asigna uno gratis. Llama al 01 8000 914 814 y di que es urgente.",
+        "boton_entender_mejor": "Sabemos que este momento preocupa mucho. Es normal. Toda persona detenida tiene derecho a un abogado, aunque no pueda pagarlo. La Defensoría tiene defensores públicos para eso. Llama pronto, porque las audiencias pasan rápido."
+      },
+      "documentos_en_orden": [
+        {
+          "orden": 1,
+          "documento": "Tu cédula",
+          "por_que": "Para saber quién pide la ayuda."
+        },
+        {
+          "orden": 2,
+          "documento": "El nombre completo y el número de cédula de la persona capturada",
+          "por_que": "Así la encuentran."
+        },
+        {
+          "orden": 3,
+          "documento": "La fecha y el lugar de la captura",
+          "por_que": "Ayuda a saber qué fiscal tiene el caso."
+        },
+        {
+          "orden": 4,
+          "documento": "El número del proceso, si te lo dieron",
+          "por_que": "Hace más rápida la búsqueda."
+        }
+      ],
+      "como_llevarlos": "Pon los papeles en una carpeta o en una bolsa, en el orden de la lista. Lleva el original y una fotocopia de cada uno. Entrega solo la fotocopia y guarda el original. Las fotos, los chats y los audios pueden ir en tu celular. No los borres.",
+      "adonde_ir": "DEFENSORIA",
+      "si_no_resuelven": {
+        "texto": "Si allí no te resuelven, no te quedes sin ayuda. Ve a la Defensoría del Pueblo o a un consultorio jurídico. Allí te asesora gratis un abogado o estudiantes de derecho con sus profesores.",
+        "lugares": [
+          "CONSULTORIO"
+        ]
+      },
+      "si_no_sabe": "Llama gratis a la Defensoría del Pueblo: 01 8000 914 814.",
+      "cierre": "Esto es una orientación, no la decisión de un juez. Si algo cambia o no entiendes, vuelve a preguntar. Aquí estamos.",
+      "botones": [
+        "Volver",
+        "Corregir lo que entendí",
+        "No sé",
+        "Hablar con alguien"
+      ]
+    },
+    {
+      "caso": 29,
+      "grupo": "Consumo",
+      "titulo": "La nevera en garantía sigue fallando",
+      "ruta": "CON_GAR_001",
+      "hay_peligro": false,
+      "pantalla": {
+        "parrafo_principal": "Reclama a la tienda o a la marca, por escrito, por teléfono o en persona. Tienen 15 días hábiles para responderte. Si no responden bien, pon tu queja en la Superintendencia de Industria y Comercio.",
+        "boton_entender_mejor": "Compraste algo nuevo y salió malo. Tienes derecho a que lo arreglen, lo cambien o te devuelvan la plata. Si ya lo repararon y sigue fallando, puedes pedir el cambio o la devolución. Reclamar es fácil y no necesitas abogado."
+      },
+      "documentos_en_orden": [
+        {
+          "orden": 1,
+          "documento": "Tu cédula",
+          "por_que": "Para saber que eres tú."
+        },
+        {
+          "orden": 2,
+          "documento": "La factura",
+          "por_que": "Prueba la compra y la fecha."
+        },
+        {
+          "orden": 3,
+          "documento": "El papel de la garantía",
+          "por_que": "Dice cuánto tiempo cubre."
+        },
+        {
+          "orden": 4,
+          "documento": "Las órdenes de cada reparación",
+          "por_que": "Prueban que ya falló antes."
+        },
+        {
+          "orden": 5,
+          "documento": "Fotos o videos del daño",
+          "por_que": "Muestran que sigue fallando."
+        },
+        {
+          "orden": 6,
+          "documento": "La copia de tu reclamo",
+          "por_que": "Prueba que reclamaste."
+        }
+      ],
+      "como_llevarlos": "Pon los papeles en una carpeta o en una bolsa, en el orden de la lista. Lleva el original y una fotocopia de cada uno. Entrega solo la fotocopia y guarda el original. Las fotos, los chats y los audios pueden ir en tu celular. No los borres.",
+      "adonde_ir": "SIC",
+      "si_no_resuelven": {
+        "texto": "Si allí no te resuelven, no te quedes sin ayuda. Ve a la Defensoría del Pueblo o a un consultorio jurídico. Allí te asesora gratis un abogado o estudiantes de derecho con sus profesores.",
+        "lugares": [
+          "DEFENSORIA",
+          "CONSULTORIO"
+        ]
+      },
+      "si_no_sabe": "Revisa la factura. Si no la encuentras, ve a un consultorio jurídico.",
+      "cierre": "Esto es una orientación, no la decisión de un juez. Si algo cambia o no entiendes, vuelve a preguntar. Aquí estamos.",
+      "botones": [
+        "Volver",
+        "Corregir lo que entendí",
+        "No sé",
+        "Hablar con alguien"
+      ]
+    },
+    {
+      "caso": 30,
+      "grupo": "Familia",
+      "titulo": "Con quién vive el niño o la niña",
+      "ruta": "FAM_CUS_001",
+      "hay_peligro": false,
+      "pantalla": {
+        "parrafo_principal": "Primero se intenta un acuerdo gratis en el ICBF. Se acuerda con quién vive tu hijo o hija y cuándo ve al otro papá o mamá. Si hay riesgo, no busques encuentros y llama al 141.",
+        "boton_entender_mejor": "Lo más importante aquí es tu hijo o hija: que esté bien, que lo cuiden y lo quieran. Cuando los padres se separan, lo mejor es acordar con calma dónde vive y cuándo ve al otro. En el ICBF una persona los ayuda a pensar en lo que tu hijo o hija necesita. No se trata de quién gana. Si no hay acuerdo, te dan una constancia y un juez decide."
+      },
+      "documentos_en_orden": [
+        {
+          "orden": 1,
+          "documento": "Tu cédula",
+          "por_que": "Para saber que eres tú."
+        },
+        {
+          "orden": 2,
+          "documento": "El registro civil de nacimiento de tu hijo o hija",
+          "por_que": "Muestra quiénes son el papá y la mamá."
+        },
+        {
+          "orden": 3,
+          "documento": "Papeles del colegio y del médico",
+          "por_que": "Muestran quién lo cuida en el día a día."
+        },
+        {
+          "orden": 4,
+          "documento": "Una lista corta de cómo es su semana",
+          "por_que": "Ayuda a acordar horarios."
+        }
+      ],
+      "como_llevarlos": "Pon los papeles en una carpeta o en una bolsa, en el orden de la lista. Lleva el original y una fotocopia de cada uno. Entrega solo la fotocopia y guarda el original. Las fotos, los chats y los audios pueden ir en tu celular. No los borres.",
+      "adonde_ir": "ICBF",
+      "si_no_resuelven": {
+        "texto": "Si allí no te resuelven, no te quedes sin ayuda. Ve a la Defensoría del Pueblo o a un consultorio jurídico. Allí te asesora gratis un abogado o estudiantes de derecho con sus profesores.",
+        "lugares": [
+          "DEFENSORIA",
+          "CONSULTORIO"
+        ]
+      },
+      "si_no_sabe": "Llama al ICBF, línea 141, antes de cualquier encuentro.",
+      "cierre": "Esto es una orientación, no la decisión de un juez. Si algo cambia o no entiendes, vuelve a preguntar. Aquí estamos.",
+      "botones": [
+        "Volver",
+        "Corregir lo que entendí",
+        "No sé",
+        "Hablar con alguien"
+      ]
+    }
+  ]
+}

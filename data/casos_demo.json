@@ -1,0 +1,76 @@
+{
+  "nota": "Casos FICTICIOS de demostración. Ningún dato corresponde a personas reales. Código de acceso y celular sirven para probar la verificación de titularidad.",
+  "casos": [
+    {
+      "radicado": "CER-2026-0001",
+      "codigo": "4821",
+      "celular": "573100002001",
+      "titular": "Consultante Demo 01",
+      "tema": "Fijar por primera vez la cuota de un hijo o hija",
+      "caso_ref": 1,
+      "tipo": "orientacion",
+      "entidad": "ICBF, Centro Zonal Bosa",
+      "estado": "cita_programada",
+      "fecha_radicacion": "2026-12-01",
+      "plazo_dias_habiles": null,
+      "eventos": [
+        { "fecha": "2026-12-01", "titulo": "Contaste tu caso", "detalle": "Revisaste y confirmaste el resumen." },
+        { "fecha": "2026-12-02", "titulo": "Ficha enviada al ICBF", "detalle": "La Defensoría de Familia recibió el resumen del caso." },
+        { "fecha": "2026-12-09", "titulo": "Cita de conciliación programada", "detalle": "Martes 16 de diciembre, 9:00 a. m. Lleva tu cédula y el registro civil del niño." }
+      ]
+    },
+    {
+      "radicado": "CER-2026-0027",
+      "codigo": "7310",
+      "celular": "573100002027",
+      "titular": "Consultante Demo 27",
+      "tema": "Derecho de petición: copia del acta de conciliación",
+      "caso_ref": 2,
+      "tipo": "pqr_documentos",
+      "entidad": "Centro de Conciliación · Personería de Bogotá",
+      "estado": "en_espera",
+      "fecha_radicacion": "2026-11-24",
+      "plazo_dias_habiles": 10,
+      "eventos": [
+        { "fecha": "2026-11-24", "titulo": "Radicaste la petición", "detalle": "Pediste copia del acta de conciliación para cobrar cuotas atrasadas." },
+        { "fecha": "2026-11-25", "titulo": "Recibido por la entidad", "detalle": "La Personería confirmó el recibido con el número 482." }
+      ]
+    },
+    {
+      "radicado": "CER-2026-0010",
+      "codigo": "1907",
+      "celular": "573100002010",
+      "titular": "Consultante Demo 10",
+      "tema": "Derecho de petición: cobro de agua mal liquidado",
+      "caso_ref": 10,
+      "tipo": "pqr_informacion",
+      "entidad": "Empresa de Acueducto (ficticia)",
+      "estado": "vencido",
+      "fecha_radicacion": "2026-10-20",
+      "plazo_dias_habiles": 15,
+      "eventos": [
+        { "fecha": "2026-10-20", "titulo": "Radicaste la petición", "detalle": "Pediste revisar un cobro de agua que no reconoces." },
+        { "fecha": "2026-10-21", "titulo": "Recibido por la entidad", "detalle": "Número de recibido 9081 (ficticio)." },
+        { "fecha": "2026-11-12", "titulo": "Se venció el plazo", "detalle": "La entidad no respondió a tiempo. Puedes pedir protección con una acción de tutela." }
+      ]
+    },
+    {
+      "radicado": "CER-2026-0029",
+      "codigo": "5562",
+      "celular": "573100002029",
+      "titular": "Consultante Demo 29",
+      "tema": "Garantía de una nevera que sigue fallando",
+      "caso_ref": 29,
+      "tipo": "orientacion",
+      "entidad": "Superintendencia de Industria y Comercio (SIC)",
+      "estado": "resuelto",
+      "fecha_radicacion": "2026-09-15",
+      "plazo_dias_habiles": 15,
+      "eventos": [
+        { "fecha": "2026-09-15", "titulo": "Pusiste tu queja", "detalle": "Pediste el cambio de la nevera por garantía." },
+        { "fecha": "2026-10-03", "titulo": "La tienda respondió", "detalle": "Aceptaron cambiar la nevera." },
+        { "fecha": "2026-10-10", "titulo": "Confirmaste el cumplimiento", "detalle": "Recibiste la nevera nueva. Caso cerrado; puedes reabrirlo si vuelve a fallar." }
+      ]
+    }
+  ]
+}

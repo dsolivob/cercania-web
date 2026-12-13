@@ -1,0 +1,48 @@
+{
+  "version": "1.0",
+  "nota": "Clasificador por palabras clave de DEMOSTRACIÓN. No es el motor de orientación del equipo: sirve para proponer una ruta que la persona siempre confirma o corrige.",
+  "peligro": [
+    "me pega", "me pego", "me golpea", "me golpeo", "me amenaza", "me amenazo", "amenaza", "amenazas",
+    "me quiere matar", "matar", "violencia", "violento", "me maltrata", "maltrato", "abuso", "abusa",
+    "arma", "cuchillo", "pistola", "gota a gota", "me van a hacer dano", "peligro", "tengo miedo",
+    "me sacan a la fuerza", "por la fuerza", "me encerro", "secuestro", "suicid"
+  ],
+  "casos": {
+    "1":  ["cuota", "alimentos", "no aporta", "no da plata", "manutencion", "papa del nino", "mama del nino", "pension alimenticia", "no responde por el nino", "no responde por mi hijo"],
+    "2":  ["cuotas atrasadas", "debe cuotas", "no ha pagado la cuota", "acta de conciliacion", "cuota fijada", "atrasado", "atrasada", "no cumple la cuota"],
+    "3":  ["aumentar la cuota", "subir la cuota", "cuota no alcanza", "mas cuota"],
+    "4":  ["bajar la cuota", "perdi el empleo", "perdi mi trabajo", "no puedo pagar la cuota", "rebajar la cuota"],
+    "5":  ["hijo mayor", "hija mayor", "universidad", "estudia", "18 anos", "mayor de edad"],
+    "6":  ["mama mayor", "papa mayor", "padres mayores", "adulto mayor", "mi mama anciana", "mi papa anciano"],
+    "7":  ["violencia en la pareja", "pareja me pega", "esposo me pega", "esposa me pega", "cuota y violencia"],
+    "8":  ["no se si hay cuota", "no se si ya hay cuota", "no se si quedo fijada"],
+    "9":  ["inquilino", "no paga el arriendo", "arrendatario", "no me pagan el arriendo", "canon"],
+    "10": ["no arregla", "corto el agua", "casero", "dueno de la casa", "humedad", "danos en la casa que arriendo"],
+    "11": ["entregar la casa", "irme antes", "terminar el contrato", "entregar el apartamento"],
+    "12": ["codeudor", "fiador"],
+    "13": ["desalojo", "me estan sacando", "me sacan de la casa", "lanzamiento"],
+    "14": ["cambiaron la chapa", "cambio la chapa", "no puedo entrar", "me dejaron afuera"],
+    "15": ["preste plata", "le preste", "no me devuelve", "me debe plata", "me debe dinero"],
+    "16": ["mucha plata", "millones", "preste mucho"],
+    "17": ["pagare", "letra de cambio"],
+    "18": ["cheque", "cheque devuelto"],
+    "19": ["muchas deudas", "no puedo pagar", "insolvencia", "deudas", "embargo", "datacredito"],
+    "20": ["gota a gota", "prestamista", "cobradiario", "paga diario"],
+    "21": ["ruido", "vecino", "musica a todo volumen", "fiesta", "bulla"],
+    "22": ["mascota", "perro", "gato", "zonas comunes", "popo"],
+    "23": ["filtracion", "gotera", "piso de arriba", "se filtra el agua"],
+    "24": ["obra", "construccion", "grietas", "vecino construye"],
+    "25": ["lote", "invadieron", "ocuparon", "invasion", "predio"],
+    "26": ["salario", "no me pagan", "trabajo", "sueldo", "patron", "jefe", "despido", "liquidacion", "prestaciones"],
+    "27": ["eps", "medicamento", "medicina", "cita medica", "salud", "tutela", "cirugia", "remision"],
+    "28": ["capturado", "detenido", "preso", "carcel", "policia se llevo", "audiencia penal", "fiscal"],
+    "29": ["garantia", "nevera", "electrodomestico", "compre", "producto danado", "tienda no responde", "celular danado"],
+    "30": ["custodia", "con quien vive el nino", "visitas", "no me deja ver a mi hijo", "cuidado del nino", "quien cuida a mis hijos"]
+  },
+  "lineas_urgencia": [
+    { "numero": "123", "nombre": "Emergencias (Policía, ambulancia)" },
+    { "numero": "155", "nombre": "Orientación a mujeres víctimas de violencia, 24 horas" },
+    { "numero": "141", "nombre": "ICBF · Niños, niñas y adolescentes en riesgo" },
+    { "numero": "122", "nombre": "Fiscalía · Denuncias" }
+  ]
+}
