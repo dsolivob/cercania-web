@@ -80,7 +80,7 @@
         <a href="#asistente">Orientación</a>
         <a href="#pasaporte">Mi Pasaporte</a>
         <a href="#whatsapp">WhatsApp</a>
-        <a href="#observatorio">Observatorio</a>      </nav>
+        <a href="#observatorio">Entidades</a>      </nav>
       <div class="cabecera__herramientas">
         <button class="btn-glass liquid liquid--calido" type="button" data-accion="escuchar" aria-pressed="false">
           <svg class="icon" aria-hidden="true"><use href="#i-altavoz"/></svg><span class="txt-escuchar">Escuchar</span>
@@ -301,11 +301,24 @@
 
         <div class="pasaporte__vista" data-vista-pasaporte aria-live="polite">
           <div class="pasaporte__vacio tarjeta">
-            <div class="pasaporte__ilustracion" aria-hidden="true">
-              <span></span><span></span><span></span>
+            <div class="muestra" aria-hidden="true">
+              <div class="muestra__cabecera">
+                <div><span class="muestra__chip">CER-2026-····</span><strong>Tu solicitud</strong></div>
+                <span class="muestra__anillo"><b>15</b><small>días</small></span>
+              </div>
+              <ol class="muestra__linea">
+                <li class="hecho"><i></i>Radicada</li>
+                <li class="hecho"><i></i>Recibida</li>
+                <li><i></i>Respuesta</li>
+              </ol>
             </div>
             <h3>Aquí verás tu caso</h3>
             <p>Escribe tu número y tu código. Por seguridad, solo tú puedes verlo.</p>
+            <ul class="pasaporte__beneficios">
+              <li><svg class="icon" aria-hidden="true"><use href="#i-reloj"/></svg> Cuántos días le quedan a la entidad</li>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-alerta"/></svg> Qué hacer si no te responden</li>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg> Todo lo que ha pasado, en orden</li>
+            </ul>
           </div>
         </div>
       </div>
@@ -349,7 +362,9 @@
               <form class="chat__entrada" data-chat-form>
                 <label class="sr-only" for="chat-texto">Escribe un mensaje</label>
                 <input id="chat-texto" autocomplete="off" placeholder="Escribe un mensaje" maxlength="500">
-                <button type="submit" aria-label="Enviar mensaje"><svg class="icon" aria-hidden="true"><use href="#i-enviar"/></svg></button>
+                <span class="chat__grabando" data-chat-grabando hidden><i aria-hidden="true"></i><span data-chat-tiempo>0:00</span> Grabando… toca ■ para enviar</span>
+                <button type="button" class="chat__mic" data-chat-mic aria-label="Grabar una nota de voz" aria-pressed="false" hidden><svg class="icon" aria-hidden="true"><use href="#i-hablar"/></svg></button>
+                <button type="submit" class="chat__enviar" aria-label="Enviar mensaje"><svg class="icon" aria-hidden="true"><use href="#i-enviar"/></svg></button>
               </form>
             </div>
           </div>
@@ -362,9 +377,9 @@
     <section class="seccion seccion--observatorio" id="observatorio" aria-labelledby="obs-titulo">
       <div class="contenedor">
         <div class="encabezado-seccion" data-reveal>
-          <span class="eyebrow">Observatorio de conflictividad</span>
+          <span class="eyebrow">Para entidades · Observatorio</span>
           <h2 class="titulo-seccion" id="obs-titulo">Dónde la justicia está más lejos</h2>
-          <p class="lead">Cada consulta anónima ayuda a ver dónde faltan puntos de atención. Datos agregados por departamento, 2025.</p>
+          <p class="lead">Cada consulta anónima ayuda a ver dónde faltan puntos de atención. Datos oficiales agregados por departamento, 2025: la altura de cada departamento muestra el indicador.</p>
         </div>
 
         <div class="kpis" data-stagger>
@@ -409,21 +424,18 @@
             </div>
           </aside>
         </div>
-      </div>
-    </section>
 
-    <!-- ===================== ENTIDADES ===================== -->
-    <section class="seccion seccion--entidades" id="entidades" aria-labelledby="ent-titulo">
-      <div class="contenedor entidades">
-        <div data-reveal>
-          <span class="eyebrow">Para entidades</span>
-          <h2 class="titulo-seccion" id="ent-titulo">Un relato, dos documentos</h2>
-          <p class="lead">El ciudadano recibe un memo en lenguaje claro. La entidad recibe un diagnóstico técnico estandarizado: menos devoluciones por competencia y menos tiempo de análisis.</p>
-          <button class="btn btn--contorno" type="button" data-accion="portal" data-magnetico>
-            <svg class="icon" aria-hidden="true"><use href="#i-edificio"/></svg> Portal de entidades
-          </button>
-        </div>
-        <div class="doble-salida" data-reveal>
+        <!-- Lo que recibe la entidad y la entrada a su panel: una sola puerta. -->
+        <div class="entidades tarjeta tarjeta--verde" id="entidades" data-reveal>
+          <div class="entidades__copia">
+            <span class="eyebrow eyebrow--claro">Un relato, dos documentos</span>
+            <h3 class="entidades__titulo">Lo que llega a tu entidad, ya ordenado</h3>
+            <p>El ciudadano recibe un memo en lenguaje claro. La entidad recibe un diagnóstico técnico estandarizado: menos devoluciones por competencia y menos tiempo de análisis. En el panel ves estos casos, las zonas calientes de tu territorio y los plazos.</p>
+            <button class="btn btn--claro" type="button" data-accion="portal" data-magnetico>
+              <svg class="icon" aria-hidden="true"><use href="#i-edificio"/></svg> Entrar al panel para entidades
+            </button>
+          </div>
+          <div class="doble-salida">
           <article class="doc-card doc-card--ciudadano">
             <span class="doc-card__tag">Memo ciudadano</span>
             <h3>Tu hijo tiene derecho a una cuota</h3>
@@ -436,6 +448,7 @@
             <p>Competencia: Defensoría de Familia (ICBF). Conciliación como requisito de procedibilidad. Urgencia ordinaria.</p>
             <ul><li>Calificación jurídica preliminar</li><li>Competencia territorial</li><li>Términos y trazabilidad</li></ul>
           </article>
+          </div>
         </div>
       </div>
     </section>
@@ -460,7 +473,6 @@
       <div class="pie__links">
         <button type="button" data-accion="privacidad">Privacidad y datos</button>
         <button type="button" data-accion="accesibilidad">Accesibilidad</button>
-        <button type="button" data-accion="portal">Para entidades</button>
       </div>
     </div>
     <div class="contenedor pie__legal">

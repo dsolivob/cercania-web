@@ -25,18 +25,37 @@
     return Array.from({ length: n - 1 }, (_, i) => orden[Math.floor(((i + 1) / n) * orden.length)]);
   }
 
+  /* Mapa en 3D: cada departamento es un bloque cuya altura sigue al indicador elegido.
+     Los lados son CAPAS copias del contorno (<use>), cada una un poco más arriba; la tapa es el
+     contorno que se toca. Se dibujan de atrás (norte) hacia adelante (sur) para que tapen bien. */
+  const CAPAS = 10;
+  const ALTURA = [4, 7, 10, 13, 16, 20, 24]; // unidades del mapa por clase de la paleta
+
   function dibujarMapa() {
     const cont = $('[data-mapa]');
     const { ancho, alto, rutas } = D.mapa;
-    const paths = Object.entries(rutas).map(([cod, d]) => {
+    const defs = Object.entries(rutas).map(([cod, d]) => `<path id="dep-${cod}" d="${d}"></path>`).join('');
+    const suelo = Object.keys(rutas).map((cod) => `<use href="#dep-${cod}"></use>`).join('');
+    const prismas = Object.keys(rutas).map((cod) => {
       const dep = porCodigo.get(cod);
       const nombre = dep ? dep.departamento : cod;
-      return `<path d="${d}" data-cod="${cod}" tabindex="0" role="button" aria-label="${esc(nombre)}"></path>`;
+      const lados = Array.from({ length: CAPAS }, (_, i) => `<use href="#dep-${cod}" style="--i:${i}"></use>`).join('');
+      return `<g class="prisma" data-prisma="${cod}"><g class="lados" aria-hidden="true">${lados}</g>`
+        + `<path class="tapa" d="${rutas[cod]}" data-cod="${cod}" tabindex="0" role="button" aria-label="${esc(nombre)}"></path></g>`;
     }).join('');
-    cont.innerHTML = `<svg viewBox="-6 -6 ${ancho + 12} ${alto + 12}" role="img" aria-label="Mapa de Colombia por departamento">${paths}</svg>`;
+    cont.innerHTML = `<div class="mapa__escena"><svg viewBox="-10 -40 ${ancho + 20} ${alto + 60}" role="img" aria-label="Mapa de Colombia por departamento, en relieve">
+      <defs>${defs}<filter id="mapa-sombra" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="9"/></filter></defs>
+      <g class="suelo" filter="url(#mapa-sombra)">${suelo}</g><g class="prismas">${prismas}</g></svg></div>`;
+
+    // De atrás hacia adelante: el borde inferior de cada departamento decide el orden.
+    const g = cont.querySelector('.prismas');
+    [...g.children]
+      .map((p) => { const b = p.querySelector('.tapa').getBBox(); return [b.y + b.height, p]; })
+      .sort((a, b) => a[0] - b[0])
+      .forEach(([, p]) => g.append(p));
 
     // Recuadro para San Andrés y Providencia (desplazado en el mapa)
-    const sa = cont.querySelector('[data-cod="88"]');
+    const sa = cont.querySelector('.tapa[data-cod="88"]');
     if (sa) {
       const b = sa.getBBox();
       const svg = cont.querySelector('svg');
@@ -51,15 +70,38 @@
     }
   }
 
+  function oscurecer(hex, f) {
+    const n = parseInt(hex.slice(1), 16);
+    const c = [n >> 16, (n >> 8) & 255, n & 255].map((x) => Math.round(x * (1 - f)));
+    return `rgb(${c.join(',')})`;
+  }
+
+  /** Inclinación suave del mapa con el puntero (no con «menos movimiento» ni en pantallas táctiles). */
+  function inclinar() {
+    const caja = $('.obs__mapa');
+    const escena = $('.mapa__escena');
+    if (!escena || !matchMedia('(hover: hover)').matches) return;
+    caja.addEventListener('pointermove', (e) => {
+      if (C.menosMovimiento()) return;
+      const r = caja.getBoundingClientRect();
+      escena.style.setProperty('--ry', `${(((e.clientX - r.left) / r.width) - 0.5) * 8}deg`);
+      escena.style.setProperty('--rx', `${(((e.clientY - r.top) / r.height) - 0.5) * -5}deg`);
+    });
+    caja.addEventListener('pointerleave', () => { escena.style.removeProperty('--ry'); escena.style.removeProperty('--rx'); });
+  }
+
   function colorear() {
     const valores = D.departamentos.map((d) => d[metrica]).filter((v) => v != null);
     const cortes = cuantiles(valores, PALETA.length);
-    $$('[data-mapa] path').forEach((p, i) => {
-      const dep = porCodigo.get(p.dataset.cod);
+    $$('[data-mapa] .prisma').forEach((p, i) => {
+      const dep = porCodigo.get(p.dataset.prisma);
       const v = dep?.[metrica];
       const clase = v == null ? -1 : cortes.filter((c) => v >= c).length;
-      p.style.fill = clase < 0 ? '#ece6da' : PALETA[clase];
-      p.style.transitionDelay = C.menosMovimiento() ? '0ms' : `${i * 14}ms`;
+      const color = clase < 0 ? '#ece6da' : PALETA[clase];
+      p.style.setProperty('--h', `${clase < 0 ? 2 : ALTURA[clase]}px`);
+      p.style.setProperty('--tapa', color);
+      p.style.setProperty('--lado', oscurecer(color, clase < 0 ? 0.12 : 0.28));
+      p.style.setProperty('--retraso', C.menosMovimiento() ? '0ms' : `${i * 18}ms`);
     });
     $('[data-leyenda]').innerHTML = `<span>Menos</span><span class="escala">${PALETA.map((c) => `<i style="background:${c}"></i>`).join('')}</span><span>Más · ${esc(NOMBRES[metrica][0])}</span>`;
     ranking();
@@ -96,7 +138,7 @@
 
   function seleccionar(cod) {
     seleccionado = porCodigo.get(cod);
-    $$('[data-mapa] path').forEach((p) => p.classList.toggle('activo', p.dataset.cod === cod));
+    $$('[data-mapa] .prisma').forEach((p) => p.classList.toggle('activo', p.dataset.prisma === cod));
     $('[data-sandbox-titulo]').textContent = seleccionado ? seleccionado.departamento : 'Elige un departamento en el mapa';
     sandbox();
   }
@@ -136,6 +178,7 @@
     dibujarMapa();
     colorear();
     sandbox();
+    inclinar();
 
     const mapa = $('[data-mapa]');
     const tip = $('[data-tooltip-mapa]');

@@ -30,6 +30,7 @@
     const el = $('[data-chat-modo]');
     el.textContent = MODOS[nuevo].etiqueta;
     el.title = MODOS[nuevo].titulo;
+    actualizarMic();
   }
 
   /** Bot del equipo. El plan gratis de Render se duerme: el primer mensaje puede tardar ~1 minuto. */
@@ -69,9 +70,16 @@
   /** Formato de WhatsApp: *negrita*, _cursiva_, ```bloque```. El texto se escapa antes. */
   function formato(texto) {
     const bloques = [];
-    let t = esc(texto).replace(/```([\s\S]*?)```/g, (_, b) => { bloques.push(b); return `\u0000${bloques.length - 1}\u0000`; });
+    const guardar = (h) => { bloques.push(h); return `\u0000${bloques.length - 1}\u0000`; };
+    let t = esc(texto).replace(/```([\s\S]*?)```/g, (_, b) => guardar(`<pre>${b}</pre>`));
+    // Enlaces: los de Google Maps se leen como «Ver en el mapa»; los demás, cortos.
+    t = t.replace(/https?:\/\/[^\s<]+/g, (url) => {
+      const limpio = url.replace(/^https?:\/\//, '');
+      const txt = /google\.[a-z.]+\/maps/.test(url) ? '📍 Ver en el mapa' : (limpio.length > 38 ? `${limpio.slice(0, 36)}…` : limpio);
+      return guardar(`<a href="${url}" target="_blank" rel="noopener">${txt}</a>`);
+    });
     t = t.replace(/\*([^*\n]+)\*/g, '<strong>$1</strong>').replace(/(^|\s)_([^_\n]+)_/g, '$1<em>$2</em>');
-    return t.replace(/\u0000(\d+)\u0000/g, (_, i) => `<pre>${bloques[i]}</pre>`);
+    return t.replace(/\u0000(\d+)\u0000/g, (_, i) => bloques[i]);
   }
 
   const hora = () => new Date().toLocaleTimeString('es-CO', { hour: '2-digit', minute: '2-digit' });
@@ -153,12 +161,7 @@
     return motorLocal.responder(texto);
   }
 
-  async function enviar(texto, visible = texto) {
-    if (ocupado || !texto.trim()) return;
-    ocupado = true;
-    opciones.innerHTML = '';
-    if (visible) agregar(visible, 'yo');
-    const respuesta = await pedirRespuesta(texto);
+  async function mostrarRespuesta(respuesta) {
     for (const m of respuesta) {
       escribiendo(true);
       await espera(Math.min(1400, 380 + m.texto.length * 4));
@@ -167,7 +170,129 @@
       else agregar(m.texto, 'bot');
       if (m.opciones?.length) mostrarOpciones(m.opciones);
     }
+  }
+
+  async function enviar(texto, visible = texto) {
+    if (ocupado || !texto.trim()) return;
+    ocupado = true;
+    opciones.innerHTML = '';
+    if (visible) agregar(visible, 'yo');
+    await mostrarRespuesta(await pedirRespuesta(texto));
     ocupado = false;
+  }
+
+  /* ---------- Notas de voz ----------
+     Dentro de Streamlit se graba el audio y lo escucha el bot del equipo (igual que en WhatsApp:
+     se pasa a texto y no se guarda). En los demás modos, el dictado del navegador escribe el mensaje. */
+  const MAX_GRABACION = 120000;
+  let grabacion = null; // { detener(enviar) }
+  let reloj = null;
+
+  const puedeGrabar = () => !!(window.MediaRecorder && navigator.mediaDevices?.getUserMedia);
+  const usaGrabadora = () => modo === 'streamlit' && puedeGrabar();
+
+  function actualizarMic() {
+    const mic = $('[data-chat-mic]');
+    if (!mic) return;
+    mic.hidden = !(usaGrabadora() || C.voz?.disponibleDictado);
+  }
+
+  function estadoGrabando(si, texto = 'Grabando… toca ■ para enviar') {
+    const mic = $('[data-chat-mic]');
+    const aviso = $('[data-chat-grabando]');
+    form.classList.toggle('grabando', si);
+    aviso.hidden = !si;
+    mic.setAttribute('aria-pressed', String(si));
+    mic.setAttribute('aria-label', si ? 'Detener y enviar la nota de voz' : 'Grabar una nota de voz');
+    clearInterval(reloj);
+    if (!si) return;
+    aviso.lastChild.textContent = ` ${texto}`;
+    const inicio = Date.now();
+    const tiempo = $('[data-chat-tiempo]');
+    const pintar = () => { const s = Math.floor((Date.now() - inicio) / 1000); tiempo.textContent = `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; };
+    pintar();
+    reloj = setInterval(pintar, 500);
+  }
+
+  const aBase64 = (blob) => new Promise((ok, mal) => {
+    const lector = new FileReader();
+    lector.onload = () => ok(String(lector.result).split(',')[1] || '');
+    lector.onerror = mal;
+    lector.readAsDataURL(blob);
+  });
+
+  async function enviarAudio(blob, segundos) {
+    if (ocupado) return;
+    ocupado = true;
+    opciones.innerHTML = '';
+    agregar(`Nota de voz · ${segundos} s`, 'yo');
+    const burbuja = mensajes.lastElementChild;
+    burbuja.classList.add('msg--voz');
+    escribiendo(true);
+    try {
+      const r = await C.streamlit.pedir('audio', { sesion, audio: await aBase64(blob), tipo: blob.type }, 120000);
+      if (!r || r.error) throw new Error(r ? r.error : 'sin respuesta');
+      escribiendo(false);
+      if (r.dicho) burbuja.firstChild.replaceWith(document.createTextNode(`«${r.dicho}»`));
+      await mostrarRespuesta(r.mensajes);
+    } catch {
+      escribiendo(false);
+      agregar('No pude escuchar tu nota de voz. Inténtalo otra vez o escríbeme.', 'bot');
+    }
+    ocupado = false;
+  }
+
+  async function grabarAudio() {
+    let flujo;
+    try {
+      flujo = await navigator.mediaDevices.getUserMedia({ audio: true });
+    } catch {
+      toast('No pudimos usar el micrófono. Revisa el permiso del navegador o escribe tu mensaje.', 5000);
+      return;
+    }
+    const tipo = ['audio/webm;codecs=opus', 'audio/webm', 'audio/ogg;codecs=opus', 'audio/mp4'].find((t) => MediaRecorder.isTypeSupported?.(t)) || '';
+    const rec = new MediaRecorder(flujo, tipo ? { mimeType: tipo } : undefined);
+    const partes = [];
+    const inicio = Date.now();
+    let mandar = true;
+    rec.ondataavailable = (e) => { if (e.data.size) partes.push(e.data); };
+    rec.onstop = () => {
+      flujo.getTracks().forEach((t) => t.stop());
+      clearTimeout(tope);
+      grabacion = null;
+      estadoGrabando(false);
+      const segundos = Math.max(1, Math.round((Date.now() - inicio) / 1000));
+      if (mandar && partes.length) enviarAudio(new Blob(partes, { type: (rec.mimeType || tipo || 'audio/webm').split(';')[0] }), segundos);
+    };
+    const tope = setTimeout(() => rec.state === 'recording' && rec.stop(), MAX_GRABACION);
+    rec.start();
+    grabacion = { detener: (enviarla = true) => { mandar = enviarla; if (rec.state === 'recording') rec.stop(); } };
+    estadoGrabando(true);
+  }
+
+  function dictar() {
+    let ultimo = '';
+    const control = C.voz.escuchar({
+      alParcial: (t) => { ultimo = t; input.value = t; },
+      alFinal: (t) => {
+        grabacion = null;
+        estadoGrabando(false);
+        const texto = (t || ultimo).trim();
+        input.value = '';
+        if (texto) enviar(texto);
+      },
+      alError: () => { grabacion = null; estadoGrabando(false); toast('No pudimos usar el micrófono. Escribe tu mensaje, por favor.', 4500); },
+    });
+    if (!control) return;
+    grabacion = { detener: () => control.detener() };
+    estadoGrabando(true, 'Te escucho… toca ■ para enviar');
+  }
+
+  function alternarMic() {
+    if (grabacion) { grabacion.detener(); return; }
+    if (ocupado) return;
+    if (usaGrabadora()) grabarAudio();
+    else if (C.voz?.disponibleDictado) dictar();
   }
 
   async function arrancar() {
@@ -181,6 +306,7 @@
   }
 
   function reiniciar() {
+    grabacion?.detener(false);
     mensajes.innerHTML = '';
     opciones.innerHTML = '';
     motorLocal = C.bot.crearMotor();
@@ -208,6 +334,7 @@
       if (b) enviar(b.dataset.id, b.textContent);
     });
     $('[data-chat-reiniciar]').addEventListener('click', reiniciar);
+    $('[data-chat-mic]').addEventListener('click', alternarMic);
 
     // Enlace a WhatsApp real (si el número del bot ya está configurado)
     const cfg = window.CERCANIA_CONFIG || {};

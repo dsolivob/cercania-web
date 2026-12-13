@@ -15,6 +15,7 @@
     por_presentar: ['Listo para presentar', 'insignia--espera'],
   };
   let vista;
+  let vacioInicial = '';
   let actual = null;
 
   function anillo(plazo) {
@@ -93,12 +94,8 @@
 
   function vacio() {
     actual = null;
-    vista.innerHTML = html`
-      <div class="pasaporte__vacio tarjeta">
-        <div class="pasaporte__ilustracion" aria-hidden="true"><span></span><span></span><span></span></div>
-        <h3>Aquí verás tu caso</h3>
-        <p>Escribe tu número y tu código. Por seguridad, solo tú puedes verlo.</p>
-      </div>`;
+    // La misma vista vacía que trae index.html (se guarda al iniciar).
+    vista.innerHTML = vacioInicial;
   }
 
   function llenarDemo() {
@@ -122,6 +119,7 @@
 
   function iniciar() {
     vista = $('[data-vista-pasaporte]');
+    vacioInicial = vista.innerHTML;
     const form = $('[data-form-pasaporte]');
     const rad = $('#pp-radicado');
     const cod = $('#pp-codigo');

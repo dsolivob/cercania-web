@@ -375,8 +375,37 @@
   background: var(--crema-2); text-align: left; font-size: var(--fs-xs);
 }
 .demo-datos button:hover { background: var(--menta); }
-.pasaporte__vacio { text-align: center; display: grid; justify-items: center; gap: .5rem; padding-block: 3rem; min-height: 420px; align-content: center; }
-.pasaporte__vacio p { color: var(--texto-suave); max-width: 32ch; }
+.pasaporte__vacio { text-align: center; display: grid; justify-items: center; gap: .6rem; padding-block: 2.5rem; align-content: center; overflow: hidden; }
+.pasaporte__vacio p { color: var(--texto-suave); max-width: 34ch; }
+/* Vista previa de un caso: lo que la persona verá al entrar */
+.muestra {
+  width: min(100%, 340px); margin-bottom: 1rem; padding: 1.1rem 1.2rem; text-align: left;
+  border-radius: var(--r-md); background: #fff; border: 1px solid var(--linea);
+  box-shadow: 0 2px 0 var(--linea), 0 24px 40px -22px rgba(7, 86, 56, .45);
+  transform: perspective(900px) rotateX(10deg) rotateZ(-2deg);
+  animation: muestra-flota 6s var(--ease-in-out) infinite alternate;
+}
+@keyframes muestra-flota { to { transform: perspective(900px) rotateX(4deg) rotateZ(1deg) translateY(-6px); } }
+.muestra__cabecera { display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
+.muestra__cabecera strong { display: block; font-family: var(--font-display); font-size: var(--fs-md); color: var(--verde-900); }
+.muestra__chip { display: inline-block; margin-bottom: .2rem; font-size: var(--fs-xs); font-weight: 800; letter-spacing: .04em; color: var(--terracota); }
+.muestra__anillo {
+  display: grid; place-items: center; align-content: center; width: 64px; height: 64px; border-radius: 50%; flex: none;
+  background: radial-gradient(closest-side, #fff 76%, transparent 78%), conic-gradient(var(--verde) 0 62%, var(--menta) 62% 100%);
+  line-height: 1;
+}
+.muestra__anillo b { font-family: var(--font-display); font-size: 1.3rem; color: var(--verde-900); }
+.muestra__anillo small { font-size: .62rem; font-weight: 800; color: var(--texto-suave); }
+.muestra__linea { list-style: none; margin: 1rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); font-size: .72rem; font-weight: 800; color: var(--texto-suave); }
+.muestra__linea li { position: relative; display: grid; gap: .35rem; justify-items: start; }
+.muestra__linea i { position: relative; width: 14px; height: 14px; border-radius: 50%; border: 2px solid var(--linea-fuerte); background: #fff; z-index: 1; }
+.muestra__linea li:not(:last-child)::before { content: ""; position: absolute; top: 6px; left: 14px; right: 0; height: 2px; background: var(--linea-fuerte); }
+.muestra__linea .hecho { color: var(--verde-900); }
+.muestra__linea .hecho i { background: var(--verde); border-color: var(--verde); }
+.muestra__linea .hecho:not(:last-child)::before { background: var(--verde); }
+.pasaporte__beneficios { list-style: none; margin: .75rem 0 0; padding: 0; display: grid; gap: .5rem; text-align: left; }
+.pasaporte__beneficios li { display: flex; align-items: center; gap: .6rem; padding: .55rem .9rem; border-radius: var(--r-pill); background: var(--crema-2); font-size: var(--fs-sm); font-weight: 700; color: var(--verde-900); }
+.pasaporte__beneficios .icon { width: 18px; height: 18px; color: var(--terracota); flex: none; }
 .pasaporte__ilustracion { position: relative; width: 150px; height: 110px; margin-bottom: 1rem; }
 .pasaporte__ilustracion span { position: absolute; width: 96px; height: 120px; border-radius: 14px; background: var(--menta); border: 2px solid var(--salvia); top: 0; left: 27px; animation: barajar 4s var(--ease-in-out) infinite; }
 .pasaporte__ilustracion span:nth-child(1) { transform: rotate(-12deg) translateX(-26px); background: #f6d5c5; animation-delay: -1s; }
@@ -496,6 +525,20 @@
 .chat__entrada button { width: 44px; height: 44px; border-radius: 50%; border: 0; background: #0b7a55; color: #fff; display: grid; place-items: center; transition: transform var(--t-med) var(--ease-spring); }
 .chat__entrada button:hover { transform: scale(1.08) rotate(-8deg); }
 .chat__entrada .icon { width: 20px; height: 20px; }
+.chat__entrada .chat__mic { background: #fff; color: var(--verde); box-shadow: inset 0 0 0 1.5px rgba(7, 86, 56, .25); }
+.chat__entrada .chat__mic[aria-pressed="true"] { background: var(--peligro, #c0392b); color: #fff; box-shadow: 0 0 0 0 rgba(192, 57, 43, .5); animation: mic-pulso 1.4s infinite; }
+.chat__entrada .chat__mic[aria-pressed="true"] .icon { display: none; }
+.chat__entrada .chat__mic[aria-pressed="true"]::before { content: ""; width: 14px; height: 14px; border-radius: 3px; background: #fff; }
+@keyframes mic-pulso { 70% { box-shadow: 0 0 0 10px rgba(192, 57, 43, 0); } 100% { box-shadow: 0 0 0 0 rgba(192, 57, 43, 0); } }
+.chat__grabando { flex: 1; display: flex; align-items: center; gap: .5rem; min-height: 44px; padding: 0 1rem; border-radius: 99px; background: #fff; font-size: .85rem; font-weight: 700; color: #6d2310; }
+.chat__grabando[hidden] { display: none; }
+.chat__grabando i { width: 10px; height: 10px; border-radius: 50%; background: #c0392b; animation: parpadeo 1s steps(2) infinite; }
+@keyframes parpadeo { 50% { opacity: .2; } }
+.chat__grabando span { font-variant-numeric: tabular-nums; }
+.chat__entrada.grabando input, .chat__entrada.grabando .chat__enviar { display: none; }
+.msg a { color: #0b6b9a; text-decoration: underline; text-underline-offset: 2px; word-break: break-all; }
+.msg--voz { font-style: normal; }
+.msg--voz::before { content: "🎤 "; }
 
 /* ---------- Observatorio ---------- */
 .kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; margin-bottom: 1.5rem; }
@@ -504,18 +547,35 @@
 .obs { display: grid; grid-template-columns: 1.25fr .75fr; gap: 1.25rem; align-items: start; }
 .obs__mapa { position: relative; overflow: hidden; }
 .obs__controles { display: flex; justify-content: center; margin-bottom: 1rem; }
-.mapa svg { width: 100%; height: auto; max-height: 640px; margin-inline: auto; }
-.mapa path {
-  stroke: var(--papel);
-  stroke-width: .9;
-  cursor: pointer;
-  transition: fill 600ms var(--ease-out), opacity var(--t-med), transform var(--t-med) var(--ease-spring);
-  transform-box: fill-box;
-  transform-origin: center;
+/* Mapa en relieve: inclinado en perspectiva; cada departamento sube según el indicador. */
+.obs__mapa { background: radial-gradient(120% 80% at 50% 100%, #efe6d6 0%, var(--papel) 60%); }
+.mapa__escena { perspective: 1600px; perspective-origin: 50% 20%; }
+.mapa svg {
+  display: block; width: 100%; height: auto; max-height: 660px; margin-inline: auto; overflow: visible;
+  transform: rotateX(calc(24deg + var(--rx, 0deg))) rotateY(var(--ry, 0deg));
+  transform-origin: 50% 65%;
+  transition: transform 500ms var(--ease-out);
 }
-.mapa path:hover, .mapa path.activo { stroke: var(--verde-900); stroke-width: 2; }
-.mapa path.activo { filter: drop-shadow(0 6px 10px rgba(3, 38, 25, .35)); }
-.mapa path:focus-visible { outline: none; stroke: var(--foco); stroke-width: 3; }
+.mapa .suelo use { fill: rgba(3, 38, 25, .22); transform: translate(10px, 18px); }
+.mapa .prisma { --alza: 0px; }
+.mapa .lados { pointer-events: none; }
+.mapa .lados use {
+  fill: var(--lado);
+  transform: translateY(calc((var(--h) + var(--alza)) * var(--i) / -10));
+  transition: transform 700ms var(--ease-spring) var(--retraso, 0ms), fill 600ms var(--ease-out);
+}
+.mapa .tapa {
+  fill: var(--tapa);
+  stroke: rgba(255, 252, 246, .85);
+  stroke-width: .8;
+  stroke-linejoin: round;
+  cursor: pointer;
+  transform: translateY(calc((var(--h) + var(--alza)) * -1));
+  transition: transform 700ms var(--ease-spring) var(--retraso, 0ms), fill 600ms var(--ease-out);
+}
+.mapa .prisma:hover, .mapa .prisma.activo { --alza: 8px; }
+.mapa .prisma:hover .tapa, .mapa .prisma.activo .tapa { stroke: var(--verde-900); stroke-width: 1.6; }
+.mapa .tapa:focus-visible { outline: none; stroke: var(--foco); stroke-width: 3; }
 .mapa .recuadro { fill: none; stroke: var(--linea-fuerte); stroke-dasharray: 4 4; }
 .mapa .recuadro-txt { font-size: 9px; fill: var(--texto-suave); font-weight: 700; }
 .mapa__leyenda { display: flex; align-items: center; gap: .5rem; justify-content: center; margin-top: .75rem; font-size: var(--fs-xs); font-weight: 700; color: var(--texto-suave); }
@@ -551,8 +611,19 @@
 .sandbox__nota { font-size: .78rem; color: rgba(255, 255, 255, .65); margin-top: .5rem; }
 
 /* ---------- Entidades ---------- */
-.entidades { display: grid; grid-template-columns: .9fr 1.1fr; gap: clamp(2rem, 5vw, 5rem); align-items: center; }
+/* Va dentro del observatorio: lo que recibe la entidad y la única puerta a su panel. */
+.entidades {
+  display: grid; grid-template-columns: .9fr 1.1fr; gap: clamp(2rem, 5vw, 4rem); align-items: center;
+  margin-top: 1.5rem; padding: clamp(1.75rem, 4vw, 3.25rem); overflow: hidden; scroll-margin-top: 110px;
+}
+.entidades__titulo { color: #fff; font-size: clamp(1.6rem, 2.6vw, 2.3rem); line-height: 1.1; margin: .5rem 0 .9rem; }
+.entidades__copia p { color: rgba(255, 255, 255, .82); max-width: 46ch; }
 .entidades .btn { margin-top: var(--s-6); }
+.btn--claro { --btn-bg: var(--durazno); --btn-fg: var(--verde-900); box-shadow: 0 4px 0 #c97f5c, 0 16px 30px -14px rgba(0, 0, 0, .5); }
+.btn--claro .icon { color: var(--verde-900); }
+@media (hover: hover) { .btn--claro:hover { background: #ffc6a8; } }
+.entidades .doc-card--tecnico { background: var(--verde-950); border-color: rgba(255, 255, 255, .14); }
+.entidades .doc-card--ciudadano { color: var(--tinta); }
 .doble-salida { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; perspective: 1200px; }
 .doc-card { padding: 1.75rem; border-radius: var(--r-lg); border: 1px solid var(--linea); box-shadow: var(--sombra-2); transition: transform 700ms var(--ease-spring); }
 .doc-card--ciudadano { background: var(--papel); transform: rotate(-3deg) translateY(12px); }
