@@ -1,0 +1,261 @@
+From dfe537bb107c49634e0d2157640313b345647dc4bcac300906d73ca989fe2467 Mon Sep 17 00:00:00 2001
+From: Santiago Olivo <santiago.olivob2000@gmail.com>
+Date: Sun, 13 Dec 2026 10:34:25 -0500
+Subject: [PATCH 1/2] Abrir el chat a la web de cercanIA (/web/chat)
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+La misma conversación de WhatsApp para el simulador de la web. Apagado hasta configurar WEB_CHAT_ORIGENES; límite de 40 mensajes por IP cada 10 minutos; sesiones web:<id> separadas de los teléfonos; los PDF se avisan como texto.
+---
+ render.yaml            |   3 ++
+ tests/conftest.py      |   2 +-
+ tests/test_web_chat.py |  69 ++++++++++++++++++++++++
+ whatsapp/bot.py        |   3 +-
+ whatsapp/web_chat.py   | 117 +++++++++++++++++++++++++++++++++++++++++
+ 5 files changed, 192 insertions(+), 2 deletions(-)
+ create mode 100644 tests/test_web_chat.py
+ create mode 100644 whatsapp/web_chat.py
+
+diff --git a/render.yaml b/render.yaml
+index e6a1e97..4648c5d 100644
+--- a/render.yaml
++++ b/render.yaml
+@@ -28,3 +28,6 @@ services:
+         sync: false
+       - key: AVISOS_SECRET
+         sync: false
++      # Páginas que pueden usar /web/chat, separadas por comas. Vacío = apagado.
++      - key: WEB_CHAT_ORIGENES
++        sync: false
+diff --git a/tests/conftest.py b/tests/conftest.py
+index 57aa56e..5b5ed8c 100644
+--- a/tests/conftest.py
++++ b/tests/conftest.py
+@@ -17,7 +17,7 @@ def sin_secretos_reales(monkeypatch):
+     monkeypatch.setattr(config, "_secretos_locales", dict)
+     for clave in ("ANTHROPIC_API_KEY", "DATABASE_URL", "CROMA_API_KEY", "DEMO_MODE",
+                   "KAPSO_API_KEY", "KAPSO_PHONE_NUMBER_ID", "KAPSO_WEBHOOK_SECRET", "KAPSO_URL",
+-                  "GROQ_API_KEY"):
++                  "GROQ_API_KEY", "WEB_CHAT_ORIGENES"):
+         monkeypatch.delenv(clave, raising=False)
+ 
+ 
+diff --git a/tests/test_web_chat.py b/tests/test_web_chat.py
+new file mode 100644
+index 0000000..a489615
+--- /dev/null
++++ b/tests/test_web_chat.py
+@@ -0,0 +1,69 @@
++"""Chat web: la misma conversación de WhatsApp, solo para las páginas autorizadas."""
++import pytest
++from fastapi.testclient import TestClient
++
++from tests.test_whatsapp import bot_listo  # noqa: F401  (misma conversación simulada)
++from whatsapp import bot, mensajes, web_chat
++
++WEB = "http://127.0.0.1:8000"
++SESION = "prueba-1234-abcd"
++
++
++@pytest.fixture
++def cliente(monkeypatch):
++    monkeypatch.setenv("WEB_CHAT_ORIGENES", f"{WEB}, https://otra.web/")
++    web_chat._uso.clear()
++    return TestClient(bot.app)
++
++
++def decir(cliente, texto, origen=WEB, sesion=SESION):
++    return cliente.post("/web/chat", json={"sesion": sesion, "texto": texto}, headers={"Origin": origen})
++
++
++def test_apagado_sin_origenes(bot_listo):  # noqa: F811
++    r = TestClient(bot.app).post("/web/chat", json={"sesion": SESION, "texto": "hola"}, headers={"Origin": WEB})
++    assert r.status_code == 404
++
++
++def test_rechaza_paginas_no_autorizadas(bot_listo, cliente):  # noqa: F811
++    assert decir(cliente, "hola", origen="https://intrusa.com").status_code == 403
++    assert cliente.options("/web/chat", headers={"Origin": "https://intrusa.com"}).status_code == 403
++    r = cliente.options("/web/chat", headers={"Origin": "https://otra.web"})
++    assert r.status_code == 204 and r.headers["access-control-allow-origin"] == "https://otra.web"
++
++
++def test_sesion_invalida(bot_listo, cliente):  # noqa: F811
++    assert decir(cliente, "hola", sesion="x").status_code == 400
++    assert decir(cliente, "hola", sesion="web:+57300; drop").status_code == 400
++
++
++def test_conversacion_con_botones(bot_listo, cliente):  # noqa: F811
++    r = decir(cliente, "hola")
++    assert r.status_code == 200 and r.headers["access-control-allow-origin"] == WEB
++    primero = r.json()["mensajes"][-1]
++    assert "SÍ" in primero["texto"] and [o["id"] for o in primero["opciones"]] == ["Sí", "No"]
++    assert "Cuéntame" in decir(cliente, "Sí").json()["mensajes"][0]["texto"]
++    pregunta = decir(cliente, "el papá no paga la cuota").json()["mensajes"][-1]
++    assert "Responde con el número" in pregunta["texto"]
++    assert [o["id"] for o in pregunta["opciones"]][:2] == ["1", "2"]
++
++
++def test_sesiones_separadas_de_whatsapp(bot_listo, cliente):  # noqa: F811
++    decir(cliente, "hola")
++    from whatsapp import conversacion
++
++    assert conversacion.leer(f"web:{SESION}")["paso"] == "aviso"
++    assert conversacion.leer("+573000000000") is None
++
++
++def test_limite_por_ip(bot_listo, cliente, monkeypatch):  # noqa: F811
++    monkeypatch.setattr(web_chat, "LIMITE", 2)
++    assert decir(cliente, "hola").status_code == 200
++    assert decir(cliente, "hola").status_code == 200
++    assert decir(cliente, "hola").status_code == 429
++
++
++def test_pdf_se_avisa_como_texto():
++    archivo = mensajes.Archivo("Tus pasos", b"%PDF", "pasos.pdf")
++    salida = web_chat.a_web(archivo)
++    assert "Tus pasos" in salida["texto"] and mensajes.WEB in salida["texto"] and salida["opciones"] == []
+diff --git a/whatsapp/bot.py b/whatsapp/bot.py
+index 655e2a9..1692f7d 100644
+--- a/whatsapp/bot.py
++++ b/whatsapp/bot.py
+@@ -14,10 +14,11 @@ from fastapi import BackgroundTasks, FastAPI, Request, Response
+ 
+ from core import config, kapso, rutas, voz
+ from core.texto import normalizar
+-from whatsapp import conversacion, mensajes
++from whatsapp import conversacion, mensajes, web_chat
+ 
+ log = logging.getLogger("whatsapp")
+ app = FastAPI(docs_url=None, redoc_url=None, openapi_url=None)
++app.include_router(web_chat.router)  # /web/chat: apagado sin WEB_CHAT_ORIGENES
+ _turnos: defaultdict[str, Lock] = defaultdict(Lock)  # un mensaje a la vez por persona
+ _vistos: OrderedDict[str, None] = OrderedDict()  # Kapso reintenta: no responder dos veces
+ 
+diff --git a/whatsapp/web_chat.py b/whatsapp/web_chat.py
+new file mode 100644
+index 0000000..7ad4282
+--- /dev/null
++++ b/whatsapp/web_chat.py
+@@ -0,0 +1,117 @@
++"""Chat para páginas web: la misma conversación de WhatsApp, sin pasar por Kapso.
++
++Lo usa el simulador de WhatsApp de la web de cercanIA (repositorio cercania-web). Está apagado
++hasta que WEB_CHAT_ORIGENES diga qué páginas pueden usarlo (por ejemplo
++"http://127.0.0.1:8000,https://mi-web.com"): cada mensaje gasta créditos de Claude.
++
++La sesión es un identificador al azar que crea el navegador. Se guarda como «web:<sesión>» en la
++misma tabla de conversaciones, y nunca se registra el contenido de los mensajes.
++"""
++import logging
++import re
++import time
++from collections import defaultdict, deque
++from threading import Lock
++
++from fastapi import APIRouter, Request, Response
++from fastapi.responses import JSONResponse
++from pydantic import BaseModel
++
++from core import config
++from whatsapp import conversacion, mensajes
++
++log = logging.getLogger("web_chat")
++router = APIRouter()
++
++SESION = re.compile(r"^[A-Za-z0-9-]{8,64}$")
++OPCION = re.compile(r"^\*(\d+)\.\*\s+(.+)$", re.MULTILINE)
++LIMITE = 40  # mensajes por dirección IP...
++VENTANA = 600  # ...cada 10 minutos
++_turnos: defaultdict[str, Lock] = defaultdict(Lock)
++_uso: defaultdict[str, deque] = defaultdict(deque)
++_uso_lock = Lock()
++
++
++class MensajeWeb(BaseModel):
++    sesion: str
++    texto: str = ""
++
++
++def origenes() -> set[str]:
++    return {o.strip().rstrip("/") for o in config.obtener("WEB_CHAT_ORIGENES").split(",") if o.strip()}
++
++
++def _cabeceras(origen: str) -> dict[str, str]:
++    return {
++        "Access-Control-Allow-Origin": origen,
++        "Access-Control-Allow-Methods": "POST, OPTIONS",
++        "Access-Control-Allow-Headers": "Content-Type",
++        "Access-Control-Max-Age": "600",
++        "Vary": "Origin",
++    }
++
++
++def _permitido(peticion: Request) -> str | None:
++    """El origen de la página si está en la lista. Sin lista, el chat web no existe."""
++    lista = origenes()
++    origen = peticion.headers.get("Origin", "").rstrip("/")
++    if not lista:
++        return None
++    return origen if origen in lista else None
++
++
++def _demasiados(ip: str) -> bool:
++    ahora = time.monotonic()
++    with _uso_lock:
++        cola = _uso[ip]
++        while cola and ahora - cola[0] > VENTANA:
++            cola.popleft()
++        if len(cola) >= LIMITE:
++            return True
++        cola.append(ahora)
++        return False
++
++
++def a_web(respuesta: str) -> dict:
++    """Un mensaje del bot con sus botones: Sí/No, Saltar o las opciones numeradas."""
++    if isinstance(respuesta, mensajes.Archivo):
++        return {
++            "texto": f"{respuesta}\n\n_En la web, los PDF se descargan en {mensajes.WEB}_",
++            "opciones": [],
++        }
++    texto = str(respuesta)
++    botones = [{"id": b, "titulo": b} for b in mensajes.botones(texto)]
++    if not botones and "Responde con el número" in texto:
++        botones = [{"id": n, "titulo": t[:24], "descripcion": t} for n, t in OPCION.findall(texto)]
++    return {"texto": texto, "opciones": botones[:10]}
++
++
++@router.options("/web/chat")
++def preflight(peticion: Request) -> Response:
++    origen = _permitido(peticion)
++    if not origen:
++        return Response(status_code=403)
++    return Response(status_code=204, headers=_cabeceras(origen))
++
++
++@router.post("/web/chat")
++def chat(mensaje: MensajeWeb, peticion: Request) -> Response:
++    origen = _permitido(peticion)
++    if not origen:
++        return Response(status_code=403 if origenes() else 404)
++    cabeceras = _cabeceras(origen)
++    if not SESION.match(mensaje.sesion):
++        return Response(status_code=400, headers=cabeceras)
++    ip = peticion.client.host if peticion.client else "?"
++    if _demasiados(ip):
++        return JSONResponse({"error": "demasiados_mensajes"}, status_code=429, headers=cabeceras)
++
++    clave = f"web:{mensaje.sesion}"
++    texto = mensaje.texto[: conversacion.MAX_CARACTERES]
++    with _turnos[clave]:
++        try:
++            respuestas = conversacion.atender(clave, texto) if texto.strip() else [mensajes.solo_texto()]
++        except Exception as e:  # noqa: BLE001
++            log.error("No se pudo atender un mensaje web (%s)", type(e).__name__)
++            respuestas = [mensajes.ERROR]
++    return JSONResponse({"mensajes": [a_web(r) for r in respuestas]}, headers=cabeceras)
+-- 
+2.56.1.windows.2
+

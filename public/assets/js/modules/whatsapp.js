@@ -1,18 +1,61 @@
 /* ==========================================================================
-   Simulador del chatbot de WhatsApp.
-   - Con el servidor de Python activo: usa el mismo motor del bot real (/api/chat).
-   - Abierto como archivo: usa el motor local (core/bot.js).
+   Simulador del chatbot de WhatsApp. Usa, en este orden, el primer motor disponible:
+   1. Bot del equipo (IA + 43 rutas de los abogados) si config.botEquipoUrl está definido.
+   2. Servidor de Python de este proyecto (/api/chat).
+   3. Motor local en el navegador (core/bot.js), que nunca falla.
+   Si un motor remoto deja de responder, la conversación sigue con el siguiente.
    ========================================================================== */
 (function (C) {
   'use strict';
 
   const { $, esc, toast } = C;
+  const CFG = window.CERCANIA_CONFIG || {};
+  const MODOS = {
+    equipo: { etiqueta: 'bot del equipo · IA', titulo: 'Respuestas del bot del equipo: IA que clasifica y 43 rutas revisadas por abogados' },
+    servidor: { etiqueta: 'motor del bot', titulo: 'Respuestas del servidor (mismo motor que WhatsApp)' },
+    local: { etiqueta: 'demo local', titulo: 'Motor local en el navegador' },
+  };
   let mensajes, opciones, form, input, estadoTxt;
   let motorLocal = C.bot.crearMotor();
-  let sesion = crypto.randomUUID?.() || String(Math.random()).slice(2);
-  let usarServidor = false;
+  const nuevaSesion = () => crypto.randomUUID?.() || `s-${Date.now().toString(36)}-${String(Math.random()).slice(2, 10)}`;
+  let sesion = nuevaSesion();
+  let modo = 'local';
   let ocupado = false;
   let iniciado = false;
+
+  function ponerModo(nuevo) {
+    modo = nuevo;
+    const el = $('[data-chat-modo]');
+    el.textContent = MODOS[nuevo].etiqueta;
+    el.title = MODOS[nuevo].titulo;
+  }
+
+  /** Bot del equipo. El plan gratis de Render se duerme: el primer mensaje puede tardar ~1 minuto. */
+  async function pedirAlEquipo(texto) {
+    const control = new AbortController();
+    const limite = setTimeout(() => control.abort(), 75000);
+    const aviso = setTimeout(() => toast('Despertando al bot del equipo… la primera respuesta puede tardar hasta un minuto.', 6000), 5000);
+    try {
+      const r = await fetch(CFG.botEquipoUrl, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ sesion, texto }),
+        signal: control.signal,
+      });
+      if (r.status === 429) return [{ texto: 'Has enviado muchos mensajes seguidos. Espera unos minutos y vuelve a intentarlo.', opciones: [] }];
+      if (!r.ok) throw new Error(r.status);
+      return (await r.json()).mensajes;
+    } finally {
+      clearTimeout(limite);
+      clearTimeout(aviso);
+    }
+  }
+
+  async function pedirAlServidor(texto) {
+    const r = await fetch('api/chat', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ sesion, texto }) });
+    if (!r.ok) throw new Error(r.status);
+    return (await r.json()).mensajes;
+  }
 
   /** Formato de WhatsApp: *negrita*, _cursiva_, ```bloque```. El texto se escapa antes. */
   function formato(texto) {
@@ -59,14 +102,21 @@
   const espera = (ms) => new Promise((r) => setTimeout(r, C.menosMovimiento() ? 0 : ms));
 
   async function pedirRespuesta(texto) {
-    if (usarServidor) {
+    if (modo === 'equipo') {
       try {
-        const r = await fetch('api/chat', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ sesion, texto }) });
-        if (!r.ok) throw new Error(r.status);
-        return (await r.json()).mensajes;
+        return await pedirAlEquipo(texto);
       } catch {
-        usarServidor = false;
-        $('[data-chat-modo]').textContent = 'demo local';
+        ponerModo((await C.hayServidor()) ? 'servidor' : 'local');
+        toast('No pudimos hablar con el bot del equipo. Seguimos con el motor de esta página.', 5000);
+        // El otro motor no conoce esta conversación: empieza desde el saludo.
+        return [{ texto: '_El bot del equipo no respondió. Empecemos de nuevo con el motor de esta página._', opciones: [] }, ...(await pedirRespuesta('hola'))];
+      }
+    }
+    if (modo === 'servidor') {
+      try {
+        return await pedirAlServidor(texto);
+      } catch {
+        ponerModo('local');
         toast('Se perdió la conexión con el servidor. Seguimos con el motor local.');
       }
     }
@@ -92,10 +142,9 @@
   async function arrancar() {
     if (iniciado) return;
     iniciado = true;
-    const srv = await C.hayServidor();
-    usarServidor = !!srv;
-    $('[data-chat-modo]').textContent = usarServidor ? 'motor del bot' : 'demo local';
-    $('[data-chat-modo]').title = usarServidor ? 'Respuestas del servidor (mismo motor que WhatsApp)' : 'Motor local en el navegador';
+    // En el visor de Claude no se puede llamar a otros servidores: ahí siempre es el motor local.
+    if (CFG.botEquipoUrl && !C.alojado) ponerModo('equipo');
+    else ponerModo((await C.hayServidor()) ? 'servidor' : 'local');
     enviar('hola', '');
   }
 
@@ -103,7 +152,7 @@
     mensajes.innerHTML = '';
     opciones.innerHTML = '';
     motorLocal = C.bot.crearMotor();
-    sesion = crypto.randomUUID?.() || String(Math.random()).slice(2);
+    sesion = nuevaSesion();
     ocupado = false;
     enviar('hola', '');
   }

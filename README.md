@@ -108,6 +108,11 @@ Si cambias algo en `/data`, regenera el paquete de la web:
 py scripts/build_data.py
 ```
 
+## Conectar con el bot del equipo
+El simulador de WhatsApp puede usar el bot del repositorio
+[Hackaton-GovTech-2026](https://github.com/chechogarcia/Hackaton-GovTech-2026) (IA + 43 rutas de los abogados).
+Ver [integraciones/bot-equipo](integraciones/bot-equipo/README.md).
+
 ## Conectar WhatsApp real
 Ver [docs/whatsapp.md](docs/whatsapp.md). En resumen: copia `.env.example` a `.env`, pon tu token y el ID del número
 de WhatsApp Cloud API, expón el puerto con un túnel HTTPS y registra `https://…/webhook` en Meta.

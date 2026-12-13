@@ -7,3 +7,4 @@
 *.webp binary
 *.jpg binary
 *.pdf binary
+*.patch -text

@@ -1,0 +1,57 @@
+From 960e76b9c275b81d9e6c67bbf317f997dd7987cd6c7fa64c1b77d58cc07ccdc0 Mon Sep 17 00:00:00 2001
+From: Santiago Olivo <santiago.olivob2000@gmail.com>
+Date: Sun, 13 Dec 2026 10:37:47 -0500
+Subject: [PATCH 2/2] Botones de la web: cortar en una palabra completa
+
+---
+ tests/test_web_chat.py | 6 ++++++
+ whatsapp/web_chat.py   | 9 ++++++++-
+ 2 files changed, 14 insertions(+), 1 deletion(-)
+
+diff --git a/tests/test_web_chat.py b/tests/test_web_chat.py
+index a489615..1afc7bd 100644
+--- a/tests/test_web_chat.py
++++ b/tests/test_web_chat.py
+@@ -63,6 +63,12 @@ def test_limite_por_ip(bot_listo, cliente, monkeypatch):  # noqa: F811
+     assert decir(cliente, "hola").status_code == 429
+ 
+ 
++def test_etiquetas_cortan_en_palabra_completa():
++    assert web_chat.corto("Corta") == "Corta"
++    largo = web_chat.corto("Fijar por primera vez la cuota de sostenimiento de un menor")
++    assert largo == "Fijar por primera vez la cuota de…" and len(largo) <= 45
++
++
+ def test_pdf_se_avisa_como_texto():
+     archivo = mensajes.Archivo("Tus pasos", b"%PDF", "pasos.pdf")
+     salida = web_chat.a_web(archivo)
+diff --git a/whatsapp/web_chat.py b/whatsapp/web_chat.py
+index 7ad4282..9395936 100644
+--- a/whatsapp/web_chat.py
++++ b/whatsapp/web_chat.py
+@@ -72,6 +72,13 @@ def _demasiados(ip: str) -> bool:
+         return False
+ 
+ 
++def corto(texto: str, largo: int = 44) -> str:
++    """Etiqueta de botón: corta en una palabra completa. El texto entero queda en la descripción."""
++    if len(texto) <= largo:
++        return texto
++    return texto[:largo].rsplit(" ", 1)[0].rstrip(" ,;:") + "…"
++
++
+ def a_web(respuesta: str) -> dict:
+     """Un mensaje del bot con sus botones: Sí/No, Saltar o las opciones numeradas."""
+     if isinstance(respuesta, mensajes.Archivo):
+@@ -82,7 +89,7 @@ def a_web(respuesta: str) -> dict:
+     texto = str(respuesta)
+     botones = [{"id": b, "titulo": b} for b in mensajes.botones(texto)]
+     if not botones and "Responde con el número" in texto:
+-        botones = [{"id": n, "titulo": t[:24], "descripcion": t} for n, t in OPCION.findall(texto)]
++        botones = [{"id": n, "titulo": f"{n}. {corto(t)}", "descripcion": t} for n, t in OPCION.findall(texto)]
+     return {"texto": texto, "opciones": botones[:10]}
+ 
+ 
+-- 
+2.56.1.windows.2
+
